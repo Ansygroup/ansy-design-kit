@@ -197,6 +197,13 @@ html:not(.js) .preloader{display:none}
 /* mobile only: the supplied hero asset is a rectangular frame, not a cutout,
    so the description would sit on the person. Give it a real scrim to read against. */
 @media (max-width:639px){
+  /* mobile: the name reads above the portrait, the portrait sits smaller below it */
+  .hero__name{position:relative;inset:auto;transform:none;order:2;z-index:30;
+    font-size:clamp(2.9rem,15.5vw,4rem);padding-inline:var(--gutter);text-align:center;margin-block:1.5rem 0.5rem}
+  .hero__portrait{position:relative;left:auto;transform:none;order:3;
+    width:82vw;height:44vh;margin:0 auto}
+  .hero__fade{display:none}
+  .hero__cue{display:none}
   .hero__desc{
     color:#d6d2c8;
     background:rgba(8,8,10,0.82);
@@ -801,6 +808,7 @@ setTimeout(markLoadedImages, 1200);
 /* ---------- hero name letters ---------- */const heroLines = Array.prototype.slice.call(document.querySelectorAll(".hero__letters"));
 heroLines.forEach(function (wrap){
   const word = wrap.getAttribute("data-word");
+  if (!word) return; /* the name is real text now; nothing to split */
   wrap.innerHTML = word.split("").map(function (ch){
     return '<span class="letter">' + ch + "</span>";
   }).join("");
