@@ -25,6 +25,8 @@ assets/css/tokens.css     type scale, space, radii, shadows, motion, 3 palettes,
 assets/css/base.css       reset, layout, components (buttons, cards, marquee, header, forms)
 assets/js/motion.js       reveal, stagger, parallax, magnetic buttons, reactive media, progress, header state
 assets/img/               WebP photography at 320/480/640/800/1200/1600, served by srcset
+assets/css/type/          nine named type pairs, one file each, chosen by name
+type-library.md           the pairs, the industry each suits, and why
 templates/                four complete pages, each with its own composition CSS in <head>
 unslop-checklist.md       the ten passes every page must survive
 prompt-pack.md            image briefs and copy briefs so any agent can match the kit
