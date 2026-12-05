@@ -396,3 +396,37 @@ html[dir="rtl"] .progress { transform-origin: 100% 50%; }
   [data-spotlight]::before { opacity: 0 !important; }
   [data-wipe] { animation: none !important; clip-path: none !important; }
 }
+
+/* ---- kinetic type ---------------------------------------------------------
+   Word-by-word headline reveal, scroll unclip on section headings, and a
+   number that counts up when it enters. One moving element per screen: the
+   hero headline is the only thing that animates on load. Text is fully
+   readable when the motion ends, and the split is skipped entirely under
+   prefers-reduced-motion, so screen readers and reduced-motion users get the
+   plain heading. */
+
+[data-words] .w { display: inline-block; overflow: hidden; vertical-align: bottom; }
+[data-words] .wi {
+  display: inline-block;
+  transform: translate3d(0, 105%, 0);
+  transition: transform 720ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 46ms);
+}
+[data-words].is-in .wi, [data-words] .is-in .wi { transform: translate3d(0, 0, 0); }
+
+@supports (animation-timeline: view()) {
+  [data-unclip] {
+    animation: unclip linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 34%;
+  }
+  @keyframes unclip {
+    from { clip-path: inset(0 0 100% 0); transform: translate3d(0, 0.35em, 0); }
+    to { clip-path: inset(0 0 -0.2em 0); transform: translate3d(0, 0, 0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-words] .wi { transform: none !important; transition: none !important; }
+  [data-unclip] { animation: none !important; clip-path: none !important; transform: none !important; }
+}
