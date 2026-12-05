@@ -18,17 +18,29 @@ the palette, and the page reads as a template with a colour slapped on it.
 **Measure it:** count the elements that use the accent colour on one page. Three jobs, no more.
 Everything else must be neutral.
 
-## 2. A type ratio of about 26x, not 3x
+## 2. The type ratio is set by the page's job, not by one number
 
-The hero name is 28rem and the body is 1.0625rem. That is a 26x range between the largest and the
-smallest type on the page. Template kits live inside 3x, because a 3x range is safe at every width
-and safe is what makes them look alike.
+Template kits live inside 3x, because a 3x range is safe at every width and safe is what makes them
+all look alike. Escaping that is the point. But there is no single ratio that is right everywhere:
+the range is how far the display line stands above the text the visitor actually needs, and that
+depends on what the page is for.
 
-The wide range is what creates hierarchy you can read from a thumbnail. It is also what forces
-decisions: at 26x you cannot centre everything and hope.
+- **Personal brand, agency, portfolio: 20x to 26x.** The page sells a person or a studio. The name
+  is the product, the visitor reads a line at a time, and the display line can own the screen.
+  Marcus Vane runs 26x (hero 28rem against body 1.0625rem), and at that range the hierarchy still
+  reads from a thumbnail.
+- **Service page for a real business: 8x to 10x.** A clinic, a bakery, a law firm. The visitor is
+  looking for a price, an address, a phone number and a way to book, and those have to stay
+  legible at arm's length on a phone. That puts a floor under the body size (13px at the very
+  least, 16px preferred), which caps how far the display line can go before it pushes the useful
+  content off the first screen. Our dental page now runs 8.4x (109.44px against 13px).
+- **Never below 5x.** Under 5x there is no display level at all and the page reads as a form.
 
-**Measure it:** largest font size divided by smallest. Ours should reach 20x or more on a
-template's own hero, with at least four distinct steps between them.
+Why the numbers differ: a brand page is looked at, a service page is used. The ratio that makes a
+brand page cinematic makes a service page loud at the cost of the thing the visitor came for.
+
+**Measure it:** largest font size divided by smallest, then place the page in one of the tiers above
+by what it is for. Inside its tier, at least four distinct steps between the largest and smallest.
 
 ## 3. Motion by numbers per element, never one fade-up
 
