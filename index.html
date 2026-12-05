@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansy Design Kit — tokens, motion, three templates</title>
+<meta name="description" content="A shared design kit for Ansy Group client sites: type, space, three palettes, a motion layer and three complete page templates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  .kit-hero { padding-block: clamp(3rem, 8vw, 7rem) var(--section-y); }
+  .kit-hero h1 { font-size: var(--step-6); font-weight: 300; }
+  .kit-hero h1 em { font-style: italic; }
+  .cards { display: grid; gap: var(--space-l); }
+  @media (min-width: 56rem) { .cards { grid-template-columns: repeat(3, 1fr); } }
+  .tcard { display: grid; gap: var(--space-s); text-decoration: none; }
+  .tcard img { inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-xs); transition: transform 900ms var(--ease-out); }
+  .tcard:hover img { transform: scale(1.03); }
+  .tcard__media { overflow: hidden; border-radius: var(--radius-xs); }
+  .tcard h2 { font-size: var(--step-2); font-weight: 400; }
+  .tcard p { color: var(--ink-2); font-size: var(--step--1); }
+  .swatches { display: grid; gap: var(--space-s); }
+  @media (min-width: 40rem) { .swatches { grid-template-columns: repeat(3, 1fr); } }
+  .swatch { border: 1px solid var(--line); border-radius: var(--radius-xs); overflow: hidden; }
+  .swatch__bars { display: flex; block-size: 4rem; }
+  .swatch__bars span { flex: 1; }
+  .swatch__body { padding: var(--space-s); font-size: var(--step--2); }
+  .docs { display: grid; gap: var(--space-s); }
+  @media (min-width: 40rem) { .docs { grid-template-columns: repeat(2, 1fr); } }
+  .doc { display: flex; justify-content: space-between; gap: var(--space-s); padding-block: var(--space-s); border-block-start: 1px solid var(--line); text-decoration: none; }
+  .doc:hover span:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main id="main">
+  <section class="kit-hero">
+    <div class="wrap stack stack--l page-enter">
+      <p class="eyebrow">Ansy Group · internal design kit</p>
+      <h1>One system.<br><em>Three pages that sell.</em></h1>
+      <p class="lede">Type, space, three palettes and a motion layer that stay out of the way, plus three complete templates — dental, bakery, law — built to be handed to a client, not to look like a theme.</p>
+    </div>
+  </section>
+
+  <section class="wrap section--tight">
+    <div class="cards">
+      <a class="tcard" href="templates/dental-clinic/index.html">
+        <div class="tcard__media"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" width="800" height="1000" alt="Dental clinic template preview"></div>
+        <h2>Dental clinic</h2>
+        <p>Clean clinical palette. Prices on the page, a booking CTA in the header and at the foot.</p>
+      </a>
+      <a class="tcard" href="templates/bakery/index.html">
+        <div class="tcard__media"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" width="800" height="1000" alt="Bakery template preview"></div>
+        <h2>Bakery</h2>
+        <p>Warm editorial palette. Today's bake, prices, and an order form that goes somewhere.</p>
+      </a>
+      <a class="tcard" href="templates/bakery-ar/index.html">
+        <div class="tcard__media"><img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&fit=crop&w=800&q=80" width="800" height="1000" alt="Arabic bakery template preview"></div>
+        <h2>Bakery — العربية</h2>
+        <p>The same page in Arabic: RTL, mirrored layout, Amiri + IBM Plex Sans Arabic.</p>
+      </a>
+      <a class="tcard" href="templates/law-firm/index.html">
+        <div class="tcard__media"><img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=800&q=80" width="800" height="1000" alt="Law firm template preview"></div>
+        <h2>Law firm</h2>
+        <p>Dark cinematic palette. Practice areas, credentials, and a consultation form.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section--tight stack stack--l">
+    <div class="stack">
+      <p class="eyebrow">Palettes</p>
+      <h2 class="display-3">Three moods, one scale.</h2>
+    </div>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="swatch__bars"><span style="background:#faf6ef"></span><span style="background:#f2e9dc"></span><span style="background:#1a1512"></span><span style="background:#b0412a"></span></div>
+        <div class="swatch__body">Warm editorial · bakery</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__bars"><span style="background:#0b0c0e"></span><span style="background:#191c23"></span><span style="background:#f2efe8"></span><span style="background:#c9a45c"></span></div>
+        <div class="swatch__body">Dark cinematic · law</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__bars"><span style="background:#ffffff"></span><span style="background:#f2f7f7"></span><span style="background:#0d1a1c"></span><span style="background:#0d6e63"></span></div>
+        <div class="swatch__body">Clean clinical · dental</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section--tight stack stack--l">
+    <div class="stack">
+      <p class="eyebrow">Kit</p>
+      <h2 class="display-3">What is in the box.</h2>
+    </div>
+    <div class="docs">
+      <a class="doc" href="README.md"><span>README — how to use the kit</span><span>→</span></a>
+      <a class="doc" href="unslop-checklist.md"><span>Unslop checklist — ten passes</span><span>→</span></a>
+      <a class="doc" href="prompt-pack.md"><span>Prompt pack — image &amp; copy briefs</span><span>→</span></a>
+      <a class="doc" href="CREDITS.md"><span>Credits — photographers &amp; licence</span><span>→</span></a>
+      <a class="doc" href="assets/css/tokens.css"><span>tokens.css</span><span>→</span></a>
+      <a class="doc" href="assets/css/base.css"><span>base.css</span><span>→</span></a>
+      <a class="doc" href="assets/js/motion.js"><span>motion.js</span><span>→</span></a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="small">Ansy Design Kit · built for Ansy Group client work. Photography from Unsplash, credited in <a href="CREDITS.md">CREDITS.md</a>.</p>
+    </div>
+  </footer>
+</main>
+<script src="assets/js/motion.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northgate Dental Studio — private dentistry in Leeds</title>
+<meta name="description" content="A private dental practice in Northgate, Leeds. Same-week emergency slots, fixed prices quoted before treatment, and a team that explains everything in plain English.">
+<meta name="theme-color" content="#0d6e63">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<style>
+  /* ---- template: dental clinic · clinical palette ---- */
+  :root {
+    --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --tracking-display: -0.035em;
+    --leading-display: 0.94;
+  }
+  .quote-face { font-family: "Instrument Serif", Georgia, serif; font-style: italic; letter-spacing: -0.01em; }
+
+  .hero { padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--section-y); }
+  .hero__grid { display: grid; gap: clamp(2rem, 4vw, 4rem); align-items: end; }
+  @media (min-width: 60rem) {
+    .hero__grid { grid-template-columns: 1.05fr 0.95fr; align-items: center; }
+  }
+  .hero h1 { font-weight: 400; }
+  .hero h1 em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-m); align-items: center; }
+  .hero__media { position: relative; }
+  .hero__media .figure { aspect-ratio: 4 / 5; border-radius: var(--radius-s); }
+  @media (max-width: 59.99rem) { .hero__media .figure { aspect-ratio: 4 / 3; } }
+  .hero__media .figure img { animation: heroIn 1400ms var(--ease-out) both; }
+  @keyframes heroIn { from { transform: scale(1.08); } to { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .hero__media .figure img { animation: none; } }
+
+  .slot {
+    position: absolute;
+    inset-block-end: calc(var(--space-m) * -1);
+    inset-inline-start: calc(var(--space-m) * -1);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    padding: var(--space-s) var(--space-m);
+    box-shadow: var(--shadow-1);
+    display: grid;
+    gap: 2px;
+    min-inline-size: 14rem;
+  }
+  @media (max-width: 59.99rem) { .slot { inset-inline-start: var(--space-s); inset-block-end: var(--space-s); } }
+  .slot strong { font-family: var(--font-display); font-size: var(--step-1); letter-spacing: -0.02em; }
+  .slot span { font-size: var(--step--2); color: var(--ink-3); }
+
+  .promises { border-block: 1px solid var(--line); }
+  .promises__grid { display: grid; gap: 0; }
+  @media (min-width: 48rem) { .promises__grid { grid-template-columns: repeat(3, 1fr); } }
+  .promise { padding-block: var(--space-m); display: flex; gap: var(--space-s); align-items: baseline; }
+  @media (min-width: 48rem) {
+    .promise + .promise { border-inline-start: 1px solid var(--line); padding-inline-start: var(--space-m); }
+  }
+  .promise__n { font-family: var(--font-mono); font-size: var(--step--2); color: var(--accent); }
+
+  .treat { display: grid; gap: var(--space-m); }
+  @media (min-width: 48rem) { .treat { grid-template-columns: repeat(3, 1fr); gap: var(--space-l); } }
+  .treat__item { border-block-start: 1px solid var(--line-strong); padding-block-start: var(--space-m); display: grid; gap: var(--space-xs); align-content: start; }
+  .treat__price { font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .treat__item h3 { font-size: var(--step-2); }
+
+  .sticky-cols { display: grid; gap: var(--space-l); }
+  @media (min-width: 60rem) { .sticky-cols { grid-template-columns: 0.8fr 1.2fr; gap: var(--space-2xl); } }
+  .sticky-cols__head { align-self: start; }
+  @media (min-width: 60rem) { .sticky-cols__head { position: sticky; inset-block-start: 7rem; } }
+  .step { display: grid; grid-template-columns: auto 1fr; gap: var(--space-m); padding-block: var(--space-l); border-block-start: 1px solid var(--line); }
+  .step:first-child { border-block-start: 0; padding-block-start: 0; }
+  .step__n { font-family: var(--font-mono); font-size: var(--step--1); color: var(--accent); padding-block-start: 0.35em; }
+  .step h3 { font-size: var(--step-2); margin-block-end: var(--space-2xs); }
+
+  .team-row { display: grid; gap: var(--space-2xs); padding-block: var(--space-m); border-block-start: 1px solid var(--line); }
+  @media (min-width: 40rem) { .team-row { grid-template-columns: 1fr auto; align-items: baseline; } }
+  .team-row h3 { font-size: var(--step-1); }
+
+  .pull { display: grid; gap: var(--space-l); align-items: center; background: var(--paper-2); border-radius: var(--radius-s); overflow: hidden; }
+  @media (min-width: 56rem) { .pull { grid-template-columns: 1fr 1fr; } }
+  .pull__media { min-block-size: 100%; }
+  .pull__media img { inline-size: 100%; block-size: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+  .pull__body { padding: clamp(1.75rem, 4vw, 3.5rem); }
+  .pull blockquote { margin: 0; font-size: var(--step-3); line-height: 1.15; }
+
+  .price-row { display: grid; grid-template-columns: 1fr auto; gap: var(--space-s); align-items: baseline; padding-block: var(--space-s); border-block-start: 1px solid var(--line); }
+  .price-row:first-child { border-block-start: 0; }
+  .price-row span:last-child { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  details { border-block-start: 1px solid var(--line); padding-block: var(--space-m); }
+  details:last-of-type { border-block-end: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: var(--space-m); font-size: var(--step-1); font-family: var(--font-display); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-family: var(--font-text); }
+  details[open] summary::after { content: "–"; }
+  details p { margin-block-start: var(--space-xs); color: var(--ink-2); max-width: var(--measure); }
+
+  .band { background: var(--accent-2); color: #f2fbf9; }
+  .band .eyebrow { color: rgba(242, 251, 249, 0.72); }
+  .band .btn { --btn-bg: #f2fbf9; --btn-fg: #0b2b26; }
+  .band .btn--ghost { --btn-bg: transparent; --btn-fg: #f2fbf9; border-color: rgba(242, 251, 249, 0.4); }
+  .band h2 { font-size: var(--step-5); }
+  .band__grid { display: grid; gap: var(--space-l); align-items: end; }
+  @media (min-width: 56rem) { .band__grid { grid-template-columns: 1.4fr 0.6fr; } }
+
+  .footer-grid { display: grid; gap: var(--space-l); }
+  @media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.2fr 0.8fr 0.8fr; } }
+  .footer-grid h2 { font-size: var(--step--1); font-family: var(--font-text); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-3); margin-block-end: var(--space-xs); }
+</style>
+</head>
+<body data-theme="clinical">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#">Northgate <small>Dental Studio</small></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#treatments">Treatments</a>
+      <a href="#visit">Your visit</a>
+      <a href="#team">Team</a>
+      <a href="#prices">Prices</a>
+    </nav>
+    <div class="header-actions">
+      <a class="link" href="tel:+441134560180">0113 456 0180</a>
+      <a class="btn" href="#book" data-magnetic="6">Book
+        <svg class="icon icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="stack stack--l page-enter">
+        <p class="eyebrow">Northgate, Leeds · since 2011</p>
+        <h1 class="display-2">Dentistry that <em>doesn't</em> feel like a dentist.</h1>
+        <p class="lede">Two surgeries, a waiting room with actual daylight, and a team that tells you the full cost before anything starts.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#book" data-magnetic="8">Book an appointment
+            <svg class="icon icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="link" href="#prices">See our prices</a>
+        </div>
+      </div>
+
+      <div class="hero__media" data-reveal="scale">
+        <figure class="figure" style="margin:0">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80"
+               srcset="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=80 700w,
+                       https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80 1200w"
+               sizes="(min-width: 60rem) 44vw, 92vw" width="1200" height="1500"
+               alt="A treatment room at Northgate Dental Studio with a chair beside a tall window" fetchpriority="high">
+        </figure>
+        <div class="slot">
+          <span>Next available</span>
+          <strong>Thursday, 9:40am</strong>
+          <span>Emergency slots held every weekday</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISES -->
+  <section class="promises" aria-label="What to expect">
+    <div class="wrap promises__grid" data-stagger="80">
+      <div class="promise" data-reveal><span class="promise__n">01</span><span>Same-week emergency appointments</span></div>
+      <div class="promise" data-reveal><span class="promise__n">02</span><span>One fixed price, quoted in writing</span></div>
+      <div class="promise" data-reveal><span class="promise__n">03</span><span>0% finance over £500</span></div>
+    </div>
+  </section>
+
+  <!-- TREATMENTS -->
+  <section class="section" id="treatments">
+    <div class="wrap stack stack--l">
+      <div class="grid grid--split" style="--gap: var(--space-l)">
+        <div class="stack">
+          <p class="eyebrow">Treatments</p>
+          <h2 class="display-3">Everything a family needs, nothing it doesn't.</h2>
+        </div>
+        <p class="muted measure">We do general dentistry, clear aligners and same-day emergency care. Anything specialist — implants, oral surgery, children's sedation — we refer to people we'd send our own families to.</p>
+      </div>
+
+      <div class="treat" data-stagger="90">
+        <article class="treat__item" data-reveal>
+          <span class="treat__price">£65 · 30 minutes</span>
+          <h3>Check-ups &amp; hygiene</h3>
+          <p class="muted">An exam, a clean, and a written plan. No treatment is booked on the day unless you ask for it.</p>
+        </article>
+        <article class="treat__item" data-reveal>
+          <span class="treat__price">from £2,400 · 9 months</span>
+          <h3>Invisalign</h3>
+          <p class="muted">Scanned and planned in-house, with a 3D preview of the result before you commit to anything.</p>
+        </article>
+        <article class="treat__item" data-reveal>
+          <span class="treat__price">£95 · same day</span>
+          <h3>Emergency care</h3>
+          <p class="muted">Pain, chips, lost fillings. Two slots are held back every weekday morning for people in pain.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="section section--tight" id="visit" style="background: var(--paper-2)">
+    <div class="wrap sticky-cols">
+      <div class="sticky-cols__head stack">
+        <p class="eyebrow">Your visit</p>
+        <h2 class="display-3">Three steps, no surprises.</h2>
+        <p class="muted measure">The part most people dread is not knowing. Here is exactly what happens, from the phone call to the invoice.</p>
+      </div>
+      <div>
+        <div class="step" data-reveal>
+          <span class="step__n">01</span>
+          <div>
+            <h3>Book in a minute</h3>
+            <p class="muted">Call, or use the form at the bottom of this page. We confirm the same working day, by phone or text.</p>
+          </div>
+        </div>
+        <div class="step" data-reveal>
+          <span class="step__n">02</span>
+          <div>
+            <h3>We quote before we start</h3>
+            <p class="muted">You leave the exam with a printed plan: what needs doing, in what order, and what each item costs. Nothing gets added later without your yes.</p>
+          </div>
+        </div>
+        <div class="step" data-reveal>
+          <span class="step__n">03</span>
+          <div>
+            <h3>Out in one visit where we can</h3>
+            <p class="muted">Most fillings and single crowns are finished in one appointment. If it needs two, we book both before you leave.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="section">
+    <div class="wrap">
+      <div class="pull" data-reveal="fade">
+        <div class="pull__media">
+          <img src="https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?auto=format&fit=crop&w=1000&q=80"
+               width="1000" height="750" loading="lazy"
+               alt="A patient smiling after a check-up">
+        </div>
+        <div class="pull__body stack">
+          <p class="eyebrow">Patients</p>
+          <blockquote class="quote-face">“I hadn't seen a dentist in six years. Nobody made me feel bad about it, and nothing hurt.”</blockquote>
+          <p class="small muted">Priya, Roundhay · patient since 2023</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section section--tight" id="team">
+    <div class="wrap stack stack--l">
+      <div class="grid grid--split">
+        <div class="stack">
+          <p class="eyebrow">The team</p>
+          <h2 class="display-3">Two dentists. One hygienist. No rotating locums.</h2>
+        </div>
+        <p class="muted measure">You see the same dentist each visit, and they keep the notes. It is a small practice on purpose.</p>
+      </div>
+      <div>
+        <div class="team-row" data-reveal>
+          <div class="stack stack--s">
+            <h3>Dr Amara Osei</h3>
+            <p class="small muted">Principal dentist · GDC 128745 · King's College London, fifteen years in general practice</p>
+          </div>
+          <span class="mono">General &amp; cosmetic</span>
+        </div>
+        <div class="team-row" data-reveal>
+          <div class="stack stack--s">
+            <h3>Dr Tomas Keller</h3>
+            <p class="small muted">Implants &amp; restorative · GDC 154209 · Zurich, then a residency in Manchester</p>
+          </div>
+          <span class="mono">Implants &amp; crowns</span>
+        </div>
+        <div class="team-row" data-reveal>
+          <div class="stack stack--s">
+            <h3>Hannah Baird</h3>
+            <p class="small muted">Hygienist · GDC 196330 · The person who will actually teach you to floss</p>
+          </div>
+          <span class="mono">Hygiene</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="section" id="prices">
+    <div class="wrap grid grid--split" style="--gap: var(--space-2xl)">
+      <div class="stack stack--l">
+        <div class="stack">
+          <p class="eyebrow">Prices</p>
+          <h2 class="display-3">The list on the wall, on the page.</h2>
+          <p class="muted measure">Every price below is the whole price. If a treatment needs more than one visit, the total is agreed before the first one.</p>
+        </div>
+        <figure class="figure figure--zoom" data-reveal>
+          <img src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1100&q=80"
+               width="1100" height="733" loading="lazy"
+               alt="A dentist talking a patient through a treatment plan">
+          <figcaption>Treatment plans are printed, not recited.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="price-row"><span>New patient exam, with X-rays</span><span>£65</span></div>
+        <div class="price-row"><span>Hygiene visit</span><span>£55</span></div>
+        <div class="price-row"><span>White filling</span><span>from £95</span></div>
+        <div class="price-row"><span>Crown</span><span>£480</span></div>
+        <div class="price-row"><span>Invisalign, full case</span><span>from £2,400</span></div>
+        <div class="price-row"><span>Emergency appointment</span><span>£95</span></div>
+        <p class="small muted" style="margin-block-start: var(--space-m)">0% finance over 12 months on treatment over £500, through our practice plan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--tight">
+    <div class="wrap grid grid--split" style="--gap: var(--space-2xl)">
+      <div class="stack">
+        <p class="eyebrow">Questions</p>
+        <h2 class="display-3">The three we get most.</h2>
+      </div>
+      <div>
+        <details>
+          <summary>Do you take NHS patients?</summary>
+          <p>We are a private practice. We keep a small number of NHS places for under-18s — call and we will tell you honestly whether one is free.</p>
+        </details>
+        <details>
+          <summary>I am nervous. Really nervous.</summary>
+          <p>Say so when you book. You get a longer appointment, numbing gel before any needle, and the right to stop at any point with a raised hand.</p>
+        </details>
+        <details>
+          <summary>Can I pay monthly?</summary>
+          <p>Yes, on treatment over £500: 0% over 12 months through our practice plan, arranged at the desk in about ten minutes.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="band section" id="book">
+    <div class="wrap band__grid">
+      <div class="stack stack--l">
+        <p class="eyebrow">Booking</p>
+        <h2>The next free appointment is Thursday at 9:40.</h2>
+        <p class="lede" style="color: rgba(242,251,249,0.82)">Call us, or send the form and we will ring you back the same working day.</p>
+      </div>
+      <div class="stack">
+        <a class="btn" href="tel:+441134560180" data-magnetic="8">Call 0113 456 0180
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2 4.5 1.5v3A2.5 2.5 0 0 1 18.5 21C10.5 21 3 13.5 3 5.5A2.5 2.5 0 0 1 6.5 3Z"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="mailto:hello@northgatedental.co.uk?subject=Appointment%20request">Email the practice</a>
+        <p class="tiny" style="color: rgba(242,251,249,0.66)">Mon–Thu 8:00–18:30 · Fri 8:00–17:00 · Sat 9:00–13:00</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="#">Northgate <small>Dental Studio</small></a>
+      <p class="small" style="margin-block-start: var(--space-s)">14 Northgate, Leeds LS1 5BT<br>0113 456 0180 · hello@northgatedental.co.uk</p>
+    </div>
+    <div>
+      <h2>Opening hours</h2>
+      <p class="small">Mon–Thu 8:00–18:30<br>Fri 8:00–17:00<br>Sat 9:00–13:00<br>Sun closed</p>
+    </div>
+    <div>
+      <h2>Practice</h2>
+      <p class="small"><a href="#treatments">Treatments</a><br><a href="#prices">Prices</a><br><a href="#team">Team</a><br><a href="https://www.gdc-uk.org" rel="noopener">GDC register</a></p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-block-start: var(--space-l)">
+    <hr class="rule">
+    <p class="tiny" style="margin-block-start: var(--space-s)">Demo template · Ansy Design Kit. Copy and prices are illustrative. Photography: Unsplash (see CREDITS.md).</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/motion.js" defer></script>
+</body>
+</html>

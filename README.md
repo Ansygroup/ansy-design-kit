@@ -1,0 +1,72 @@
+# Ansy Design Kit
+
+A shared design system for Ansy Group client sites, and three complete page templates built from it: a dental clinic, a bakery (English and Arabic), and a law firm.
+
+The point of the kit is that a client page stops looking like a theme. One type scale, one spacing rhythm, two radii, three palettes, and a small motion layer do the work. Nothing is a framework, nothing is a paid library, and every page loads in a couple of seconds on a phone.
+
+## Live templates
+
+| Template | Palette | Language |
+| --- | --- | --- |
+| [Dental clinic](templates/dental-clinic/index.html) | Clean clinical | English, LTR |
+| [Bakery](templates/bakery/index.html) | Warm editorial | English, LTR |
+| [Bakery — العربية](templates/bakery-ar/index.html) | Warm editorial | Arabic, RTL |
+| [Law firm](templates/law-firm/index.html) | Dark cinematic | English, LTR |
+
+## What is in the box
+
+```
+assets/css/tokens.css     type scale, space, radii, shadows, motion, 3 palettes, Arabic stack
+assets/css/base.css       reset, layout, components (buttons, cards, marquee, header, forms)
+assets/js/motion.js       reveal, stagger, parallax, magnetic buttons, header state, page enter
+templates/                four complete pages, each with its own composition CSS in <head>
+unslop-checklist.md       the ten passes every page must survive
+prompt-pack.md            image briefs and copy briefs so any agent can match the kit
+CREDITS.md                photographers, photo pages and licence
+```
+
+## Use it on a new client page
+
+1. Copy `assets/css/tokens.css`, `assets/css/base.css` and `assets/js/motion.js`.
+2. Set the palette on `<body data-theme="warm|cinematic|clinical">`. Warm editorial is the default and needs no attribute.
+3. Build the page from the components in `base.css`: `.wrap`, `.section`, `.grid`, `.eyebrow`, `.display-*`, `.btn`, `.card`, `.figure`, `.marquee`.
+4. Add motion by attribute, never by writing new keyframes:
+   - `data-reveal` on anything that should enter on scroll (`data-reveal="fade"` or `"scale"` for variants)
+   - `data-reveal-mask` for images that wipe in from the bottom
+   - `data-stagger="80"` on a parent, to delay its revealed children by 80ms each
+   - `data-parallax="0.12"` for a slow drifting layer
+   - `data-magnetic="8"` on a primary button
+   - `data-header` on the sticky header
+5. Run the [unslop checklist](unslop-checklist.md) before you show it to anyone.
+
+## Tokens, briefly
+
+- **Type** — fluid `clamp()` scale, `--step--2` to `--step-6` (ratio ≈1.28 at desktop). Display type is set at `--leading-display` and `--tracking-display`; body copy at `--leading-body` with `--measure` for line length.
+- **Space** — 4/8pt rhythm from `--space-3xs` to `--space-3xl`, plus `--section-y` for section padding and `--gutter` for page edges. Three registers only: tight (within a component), normal (between blocks), large (between sections).
+- **Radii** — two: `--radius-xs` (2px) and `--radius-s` (6px), plus `--radius-pill` for buttons. Nothing in between, so nothing looks accidental.
+- **Elevation** — `--shadow-1` for cards that sit on a surface, `--shadow-2` for things that float. Most surfaces use a hairline `--line` instead of a shadow.
+- **Motion** — `--ease-out`, `--ease-in-out`, `--dur-1`…`--dur-4`.
+
+## RTL and Arabic
+
+Every layout rule uses logical properties (`margin-inline`, `inset-inline-start`, `border-inline-start`, `padding-block`), so an Arabic page mirrors without a second stylesheet. On top of that:
+
+- Set `<html lang="ar" dir="rtl">`. The tokens file swaps the stack to Amiri (display) and IBM Plex Sans Arabic (text), raises `--leading-body` to 1.85 and `--leading-display` to 1.24, and zeroes letter-spacing and text-transform, which break Arabic.
+- Icons that point somewhere carry `.icon--directional`; base.css mirrors them with `transform: scaleX(-1)` under `dir="rtl"`.
+- The marquee reverses direction under RTL.
+- Wrap times, prices and Latin fragments in `<span dir="ltr">` so bidi does not reorder them mid-sentence.
+- Arabic headings are set at weight 700 (Amiri at 400 disappears at display size); body copy stays at 400.
+
+`templates/bakery-ar/` is the bakery page delivered in Arabic. Same photographs, same structure, mirrored, with Gulf-market copy and AED prices.
+
+## Performance and accessibility
+
+- No framework, no build step, no paid libraries. `motion.js` is ~4.6KB uncompressed.
+- Images come from the Unsplash CDN with explicit `width`/`height` (no layout shift), `srcset` where the crop matters, `loading="lazy"` below the fold and `fetchpriority="high"` on the hero.
+- Two font families per page, `display=swap`, preconnected.
+- `prefers-reduced-motion: reduce` turns off reveals, parallax, marquee, hover transforms and the hero entrance, and leaves a static page.
+- Semantic landmarks, one `h1` per page, a skip link, visible focus rings, and body contrast above 4.5:1 in all three palettes.
+
+## Editing the kit
+
+Change a token, and all four templates follow. If a template needs a value the tokens do not have, add it to `tokens.css` rather than hard-coding it in the page: that is the whole point of the kit.

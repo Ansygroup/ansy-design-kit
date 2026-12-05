@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halloran &amp; Pike — solicitors in Manchester</title>
+<meta name="description" content="A small Manchester practice for family, commercial and property disputes. One solicitor from first call to final order.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1600&q=80">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<style>
+  /* ---- template: law firm · dark cinematic palette ---- */
+  :root { --font-display: "Instrument Serif", Georgia, serif; --leading-display: 0.95; --tracking-display: -0.01em; }
+
+  .hero { position: relative; min-block-size: min(84svh, 46rem); display: grid; align-items: end; overflow: hidden; }
+  .hero__bg { position: absolute; inset: 0; z-index: 0; }
+  .hero__bg img { inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0.5; transform: scale(1.06); animation: slowIn 2.4s var(--ease-out) both; }
+  @keyframes slowIn { to { transform: scale(1); } }
+  .hero__bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--paper) 4%, color-mix(in oklab, var(--paper) 62%, transparent) 46%, color-mix(in oklab, var(--paper) 30%, transparent) 100%);
+  }
+  .hero__inner { position: relative; z-index: 1; padding-block: clamp(4rem, 12vh, 9rem) var(--section-y); }
+  .hero h1 { font-size: clamp(2.9rem, 7.6vw, 6.5rem); max-width: 20ch; }
+  .hero h1 em { color: var(--accent); }
+  .hero__meta { display: flex; flex-wrap: wrap; gap: var(--space-m) var(--space-l); margin-block-start: var(--space-l); padding-block-start: var(--space-m); border-block-start: 1px solid var(--line); color: var(--ink-2); font-size: var(--step--2); letter-spacing: 0.1em; text-transform: uppercase; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-m); align-items: center; margin-block-start: var(--space-l); }
+
+  .areas { display: grid; gap: 0; }
+  @media (min-width: 48rem) { .areas { grid-template-columns: 1fr 1fr; } }
+  .area {
+    padding: var(--space-l) 0;
+    border-block-start: 1px solid var(--line);
+    display: grid;
+    gap: var(--space-xs);
+    position: relative;
+  }
+  @media (min-width: 48rem) {
+    .area:nth-child(odd) { padding-inline-end: var(--space-l); }
+    .area:nth-child(even) { padding-inline-start: var(--space-l); border-inline-start: 1px solid var(--line); }
+  }
+  .area__n { font-family: var(--font-mono); font-size: var(--step--2); color: var(--accent); }
+  .area h3 { font-size: var(--step-3); transition: color var(--dur-2) var(--ease-out); }
+  .area:hover h3 { color: var(--accent); }
+  .area p { color: var(--ink-2); max-width: 40ch; }
+
+  .sticky-cols { display: grid; gap: var(--space-l); }
+  @media (min-width: 60rem) { .sticky-cols { grid-template-columns: 0.8fr 1.2fr; gap: var(--space-2xl); } }
+  .sticky-cols__head { align-self: start; }
+  @media (min-width: 60rem) { .sticky-cols__head { position: sticky; inset-block-start: 7rem; } }
+  .step { display: grid; grid-template-columns: auto 1fr; gap: var(--space-m); padding-block: var(--space-l); border-block-start: 1px solid var(--line); }
+  .step:first-child { border-block-start: 0; padding-block-start: 0; }
+  .step__n { font-family: var(--font-mono); font-size: var(--step--1); color: var(--accent); padding-block-start: 0.4em; }
+  .step h3 { font-size: var(--step-2); margin-block-end: var(--space-2xs); }
+
+  .stats { display: grid; gap: var(--space-l); border-block: 1px solid var(--line); padding-block: var(--space-l); }
+  @media (min-width: 48rem) { .stats { grid-template-columns: repeat(3, 1fr); } }
+  .stat strong { display: block; font-family: var(--font-display); font-size: var(--step-4); font-weight: 400; letter-spacing: -0.01em; }
+  .stat span { color: var(--ink-3); font-size: var(--step--1); display: block; margin-block-start: var(--space-2xs); max-width: 26ch; }
+
+  .partners { display: grid; gap: var(--space-l); }
+  @media (min-width: 56rem) { .partners { grid-template-columns: 0.9fr 1.1fr; align-items: center; } }
+  .partner-img img { inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-xs); filter: grayscale(1) contrast(1.05); }
+  .partner-row { padding-block: var(--space-m); border-block-start: 1px solid var(--line); }
+  .partner-row h3 { font-size: var(--step-2); }
+
+  .quote-band { background: var(--paper-2); }
+  .quote-band blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.18; max-width: 34ch; }
+
+  .contact { display: grid; gap: var(--space-2xl); }
+  @media (min-width: 56rem) { .contact { grid-template-columns: 1fr 1fr; } }
+  form { display: grid; gap: var(--space-s); }
+  .field { display: grid; gap: var(--space-3xs); }
+  .field label { font-size: var(--step--2); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-3); }
+  .field input, .field select, .field textarea {
+    background: var(--paper-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-xs);
+    padding: 0.85rem 0.9rem;
+    font-size: var(--step-0);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); outline: none; }
+  .field textarea { min-block-size: 7rem; resize: vertical; }
+  .form-row { display: grid; gap: var(--space-s); }
+  @media (min-width: 30rem) { .form-row { grid-template-columns: 1fr 1fr; } }
+
+  .footer-grid { display: grid; gap: var(--space-l); }
+  @media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.4fr 0.6fr 0.6fr; } }
+  .footer-grid h2 { font-family: var(--font-text); font-size: var(--step--2); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-3); margin-block-end: var(--space-xs); font-weight: 500; }
+
+  @media (prefers-reduced-motion: reduce) { .hero__bg img { animation: none; transform: none; } }
+</style>
+</head>
+<body data-theme="cinematic">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#">Halloran &amp; Pike</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#areas">Practice areas</a>
+      <a href="#approach">How we work</a>
+      <a href="#people">People</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="link" href="tel:+441612407788">0161 240 7788</a>
+      <a class="btn" href="#contact" data-magnetic="6">Request a consultation</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1600&q=80"
+           width="1600" height="1067" alt="" fetchpriority="high">
+    </div>
+    <div class="wrap hero__inner page-enter">
+      <p class="eyebrow">Family · Commercial · Property — Manchester</p>
+      <h1>Quiet counsel for <em>loud</em> problems.</h1>
+      <p class="lede">We take on a small number of matters at a time, and the solicitor you meet is the solicitor who does the work.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#contact" data-magnetic="8">Request a consultation
+          <svg class="icon icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="link" href="#areas">Read our practice areas</a>
+      </div>
+      <div class="hero__meta">
+        <span>Established 2004</span>
+        <span>SRA 624118</span>
+        <span>Legal 500 · 2024–2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section class="section" id="areas">
+    <div class="wrap stack stack--l">
+      <div class="grid grid--split" style="--gap: var(--space-l)">
+        <div class="stack">
+          <p class="eyebrow">Practice areas</p>
+          <h2 class="display-3">Four things, done properly.</h2>
+        </div>
+        <p class="muted measure">If your matter sits outside these, we will tell you in the first call and give you the name of someone who does it better.</p>
+      </div>
+
+      <div class="areas" data-stagger="80">
+        <article class="area" data-reveal>
+          <span class="area__n">01</span>
+          <h3>Family</h3>
+          <p>Divorce, finances and children. Settled where it can be, argued where it has to be.</p>
+        </article>
+        <article class="area" data-reveal>
+          <span class="area__n">02</span>
+          <h3>Commercial</h3>
+          <p>Contracts, shareholder disputes, and the sale of a business you built.</p>
+        </article>
+        <article class="area" data-reveal>
+          <span class="area__n">03</span>
+          <h3>Disputes</h3>
+          <p>Claims in the Business and Property Courts, and the letters that keep them out of court.</p>
+        </article>
+        <article class="area" data-reveal>
+          <span class="area__n">04</span>
+          <h3>Property</h3>
+          <p>Development, leases, and the boundary that has been in the family for forty years.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="section section--tight" id="approach" style="background: var(--paper-2)">
+    <div class="wrap sticky-cols">
+      <div class="sticky-cols__head stack">
+        <p class="eyebrow">How we work</p>
+        <h2 class="display-3">Three conversations, in order.</h2>
+        <p class="muted measure">Most of the anxiety in a legal matter comes from not knowing what happens next, or what it costs. Both are answered before we begin.</p>
+      </div>
+      <div>
+        <div class="step" data-reveal>
+          <span class="step__n">01</span>
+          <div>
+            <h3>The first half hour is free</h3>
+            <p class="muted">You explain the situation. We tell you whether you need a solicitor at all, and roughly what the matter will cost to finish.</p>
+          </div>
+        </div>
+        <div class="step" data-reveal>
+          <span class="step__n">02</span>
+          <div>
+            <h3>A written plan before we start</h3>
+            <p class="muted">Scope, fee estimate, and the two or three points in the matter where the outcome will actually turn. You approve it in writing.</p>
+          </div>
+        </div>
+        <div class="step" data-reveal>
+          <span class="step__n">03</span>
+          <div>
+            <h3>One solicitor, start to finish</h3>
+            <p class="muted">No handover to a trainee, no re-explaining the file to a new face. The person you meet is the person who signs the letters.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section section--tight">
+    <div class="wrap stats" data-stagger="100">
+      <div class="stat" data-reveal>
+        <strong>£4.2m</strong>
+        <span>Recovered for clients in commercial disputes since 2019</span>
+      </div>
+      <div class="stat" data-reveal>
+        <strong>93%</strong>
+        <span>Of family matters concluded without a final hearing</span>
+      </div>
+      <div class="stat" data-reveal>
+        <strong>6 days</strong>
+        <span>Average time from first call to written advice</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEOPLE -->
+  <section class="section" id="people">
+    <div class="wrap partners">
+      <div class="partner-img" data-reveal="fade">
+        <img src="https://images.unsplash.com/photo-1605602517229-cdbfc3dfb70c?auto=format&fit=crop&w=1000&q=80"
+             width="1000" height="1250" loading="lazy"
+             alt="Daniel Halloran, partner, in the Manchester office">
+      </div>
+      <div class="stack stack--l">
+        <div class="stack">
+          <p class="eyebrow">People</p>
+          <h2 class="display-3">Two partners, eleven solicitors, one office.</h2>
+        </div>
+        <div>
+          <div class="partner-row" data-reveal>
+            <h3>Daniel Halloran</h3>
+            <p class="small muted" style="margin-block-start: var(--space-2xs)">Partner · Commercial disputes · Appears in the Business and Property Courts, and spends most of his time keeping clients out of them.</p>
+          </div>
+          <div class="partner-row" data-reveal>
+            <h3>Eleanor Pike</h3>
+            <p class="small muted" style="margin-block-start: var(--space-2xs)">Partner · Family law · Twenty-two years in family law. Trained at a Magic Circle firm, left for the reason most people leave.</p>
+          </div>
+          <div class="partner-row" data-reveal>
+            <h3>Priya Raman</h3>
+            <p class="small muted" style="margin-block-start: var(--space-2xs)">Senior associate · Property · Development, leases, and the awkward boundary that has been in the family for forty years.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="section quote-band">
+    <div class="wrap stack stack--l">
+      <p class="eyebrow">Clients</p>
+      <blockquote data-reveal>“They told me the truth about my case in the first ten minutes, which nobody else had.”</blockquote>
+      <p class="small muted">Client, commercial dispute · settled 2024</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap contact">
+      <div class="stack stack--l">
+        <div class="stack">
+          <p class="eyebrow">Contact</p>
+          <h2 class="display-3">Start with a conversation.</h2>
+          <p class="muted measure">Tell us what has happened in a few lines. We reply within one working day, usually with a time to talk.</p>
+        </div>
+        <div class="stack stack--s">
+          <p class="mono">One St Peter's Square, Manchester M2 3AE</p>
+          <p class="mono">0161 240 7788 · hello@halloranpike.co.uk</p>
+          <p class="small muted">Monday to Friday, 08:30 – 18:00. Out of hours by arrangement.</p>
+        </div>
+      </div>
+
+      <form action="mailto:hello@halloranpike.co.uk" method="post" enctype="text/plain">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="matter">Type of matter</label>
+          <select id="matter" name="matter">
+            <option>Family</option>
+            <option>Commercial</option>
+            <option>Dispute</option>
+            <option>Property</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="brief">What has happened?</label>
+          <textarea id="brief" name="brief" required></textarea>
+        </div>
+        <button class="btn" type="submit" data-magnetic="6">Send
+          <svg class="icon icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="tiny muted">Sending this form does not create a solicitor–client relationship. We will confirm in writing if we can act.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="#">Halloran &amp; Pike</a>
+      <p class="small" style="margin-block-start: var(--space-s)">One St Peter's Square, Manchester M2 3AE<br>Regulated by the Solicitors Regulation Authority, no. 624118.</p>
+    </div>
+    <div>
+      <h2>Practice</h2>
+      <p class="small"><a href="#areas">Family</a><br><a href="#areas">Commercial</a><br><a href="#areas">Disputes</a><br><a href="#areas">Property</a></p>
+    </div>
+    <div>
+      <h2>Practice info</h2>
+      <p class="small"><a href="#">Fees &amp; complaints</a><br><a href="#">Privacy notice</a><br><a href="#">Accessibility</a></p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-block-start: var(--space-l)">
+    <hr class="rule">
+    <p class="tiny" style="margin-block-start: var(--space-s)">Demo template · Ansy Design Kit. Firm, figures and copy are illustrative. Photography: Unsplash (see CREDITS.md).</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/motion.js" defer></script>
+</body>
+</html>

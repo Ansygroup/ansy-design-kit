@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Rye — a small bakery on Mill Lane, Margate</title>
+<meta name="description" content="Sourdough, croissants and cardamom buns baked overnight in Margate. Order for collection, or come and see what is left.">
+<meta name="theme-color" content="#b0412a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=80">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<style>
+  /* ---- template: bakery · warm editorial palette ---- */
+  .hero { padding-block-start: clamp(2rem, 4vw, 3.5rem); }
+  .hero__grid { display: grid; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+  @media (min-width: 62rem) { .hero__grid { grid-template-columns: 1fr 1.05fr; } }
+  .hero h1 { font-size: var(--step-6); font-weight: 300; }
+  .hero h1 em { font-style: italic; font-weight: 400; }
+  .hero__media { position: relative; }
+  .hero__media img {
+    inline-size: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-xs);
+  }
+  @media (min-width: 62rem) {
+    .hero__media { margin-inline-end: calc(var(--gutter) * -1); }
+    .hero__media img { aspect-ratio: 5 / 6; border-start-end-radius: 0; border-end-end-radius: 0; }
+  }
+  .hero__caption {
+    position: absolute;
+    inset-block-end: var(--space-m);
+    inset-inline-start: var(--space-m);
+    background: color-mix(in oklab, var(--paper) 92%, transparent);
+    backdrop-filter: blur(6px);
+    padding: var(--space-2xs) var(--space-s);
+    border-radius: var(--radius-pill);
+    font-size: var(--step--2);
+    letter-spacing: 0.02em;
+  }
+
+  .strip { border-block: 1px solid var(--line); padding-block: var(--space-s); font-family: var(--font-display); font-size: var(--step-1); color: var(--ink-2); }
+  .strip .marquee__track span { display: inline-flex; align-items: center; gap: var(--space-m); }
+  .strip .dot { inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+
+  .bake { display: grid; gap: var(--space-l); }
+  @media (min-width: 60rem) { .bake { grid-template-columns: 0.75fr 1.25fr; gap: var(--space-2xl); } }
+  .bake__head { align-self: start; }
+  @media (min-width: 60rem) { .bake__head { position: sticky; inset-block-start: 7rem; } }
+  .bake__item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2xs) var(--space-m);
+    padding-block: var(--space-m);
+    border-block-start: 1px solid var(--line);
+    align-items: baseline;
+    transition: background var(--dur-2) var(--ease-out), padding-inline var(--dur-2) var(--ease-out);
+  }
+  .bake__item:first-child { border-block-start: 0; }
+  .bake__item:hover { background: color-mix(in oklab, var(--paper-2) 60%, transparent); padding-inline: var(--space-s); }
+  .bake__item h3 { font-size: var(--step-2); font-weight: 400; }
+  .bake__item p { grid-column: 1 / 2; color: var(--ink-2); font-size: var(--step--1); }
+  .bake__price { font-family: var(--font-mono); font-size: var(--step--1); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .bake__item.is-out { opacity: 0.55; }
+  .bake__item.is-out .bake__price { text-decoration: line-through; }
+  .tag { display: inline-block; font-family: var(--font-text); font-size: var(--step--2); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); }
+
+  .story { background: var(--paper-2); }
+  .story__grid { display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  @media (min-width: 60rem) { .story__grid { grid-template-columns: 1fr 1fr; } }
+  .story__media { overflow: hidden; border-radius: var(--radius-xs); }
+  .story__media img { inline-size: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .story h2 { font-size: var(--step-4); font-weight: 300; }
+  .story blockquote {
+    margin: var(--space-l) 0 0;
+    padding-inline-start: var(--space-m);
+    border-inline-start: 1px solid var(--accent);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-2);
+    line-height: 1.3;
+  }
+
+  .gallery { display: grid; gap: var(--space-s); }
+  @media (min-width: 48rem) {
+    .gallery { grid-template-columns: 1.3fr 0.7fr; grid-template-rows: auto auto; }
+    .gallery > :first-child { grid-row: span 2; }
+  }
+  .gallery figure { margin: 0; }
+  .gallery img { inline-size: 100%; block-size: 100%; object-fit: cover; aspect-ratio: 1 / 1; }
+  .gallery > :first-child img { aspect-ratio: 4 / 5; }
+
+  .visit { display: grid; gap: var(--space-2xl); }
+  @media (min-width: 56rem) { .visit { grid-template-columns: 1fr 1fr; } }
+  .hours { display: grid; gap: 0; }
+  .hours div { display: grid; grid-template-columns: 1fr auto; padding-block: var(--space-xs); border-block-start: 1px solid var(--line); font-size: var(--step--1); }
+  .hours div:first-child { border-block-start: 0; }
+  .hours div span:last-child { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+  form { display: grid; gap: var(--space-s); }
+  .field { display: grid; gap: var(--space-3xs); }
+  .field label { font-size: var(--step--2); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-3); }
+  .field input, .field select, .field textarea {
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-xs);
+    padding: 0.8rem 0.9rem;
+    font-size: var(--step-0);
+    transition: border-color var(--dur-1) linear;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); outline: none; }
+  .field textarea { min-block-size: 5.5rem; resize: vertical; }
+  .form-row { display: grid; gap: var(--space-s); }
+  @media (min-width: 30rem) { .form-row { grid-template-columns: 1fr 1fr; } }
+
+  .footer-grid { display: grid; gap: var(--space-l); }
+  @media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.4fr 0.6fr; } }
+</style>
+</head>
+<body data-theme="warm">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#">Ember &amp; Rye <small>Margate</small></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#bake">Today's bake</a>
+      <a href="#story">The bakery</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="#order" data-magnetic="6">Order for collection
+        <svg class="icon icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="stack stack--l page-enter">
+        <p class="eyebrow">42 Mill Lane · Margate</p>
+        <h1>Baked at four.<br><em>Gone by noon.</em></h1>
+        <p class="lede">A two-oven bakery on Mill Lane. Everything is mixed by hand, proved overnight, and sold until it runs out.</p>
+        <div class="hero__actions" style="display:flex; flex-wrap:wrap; gap: var(--space-s) var(--space-m); align-items:center">
+          <a class="btn" href="#order" data-magnetic="8">Order for collection
+            <svg class="icon icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="link" href="#bake">See today's bake</a>
+        </div>
+      </div>
+      <div class="hero__media" data-reveal="scale">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=80"
+             srcset="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80 800w,
+                     https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=80 1400w"
+             sizes="(min-width: 62rem) 48vw, 92vw" width="1400" height="1680"
+             alt="Three loaves of seeded sourdough cooling on a wooden bench" fetchpriority="high">
+        <span class="hero__caption">Wednesday's bake · out of the oven at 07:10</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="strip" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee__track">
+        <span>Country sourdough</span><span class="dot"></span><span>Cardamom buns</span><span class="dot"></span><span>Butter croissants</span><span class="dot"></span><span>Rye &amp; caraway</span><span class="dot"></span><span>Filter coffee</span><span class="dot"></span>
+      </div>
+      <div class="marquee__track">
+        <span>Country sourdough</span><span class="dot"></span><span>Cardamom buns</span><span class="dot"></span><span>Butter croissants</span><span class="dot"></span><span>Rye &amp; caraway</span><span class="dot"></span><span>Filter coffee</span><span class="dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODAY'S BAKE -->
+  <section class="section" id="bake">
+    <div class="wrap bake">
+      <div class="bake__head stack">
+        <p class="eyebrow">Today's bake</p>
+        <h2 class="display-3">Six things, done properly.</h2>
+        <p class="muted measure">The list changes with the season, not with fashion. Bread is out by 7:30; buns come in two batches, 8:00 and 11:00.</p>
+        <p class="small muted">Prices per item. Card and cash. No bookings for tables.</p>
+      </div>
+
+      <div class="bake__list" data-stagger="70">
+        <article class="bake__item" data-reveal>
+          <h3>Country sourdough</h3>
+          <span class="bake__price">£5.50</span>
+          <p>48-hour prove, 20% wholemeal, a crust that crackles when you press it.</p>
+        </article>
+        <article class="bake__item" data-reveal>
+          <h3>Cardamom buns</h3>
+          <span class="bake__price">£3.80</span>
+          <p>Knotted by hand, twice a day, with cracked cardamom and a lot of butter.</p>
+        </article>
+        <article class="bake__item" data-reveal>
+          <h3>Butter croissant</h3>
+          <span class="bake__price">£3.40</span>
+          <p>Laminated over three days with cultured butter from a farm near Canterbury.</p>
+        </article>
+        <article class="bake__item is-out" data-reveal>
+          <h3>Rye &amp; caraway <span class="tag">sold out</span></h3>
+          <span class="bake__price">£6.00</span>
+          <p>Dense, dark, keeps for a week. Back on Friday.</p>
+        </article>
+        <article class="bake__item" data-reveal>
+          <h3>Almond croissant</h3>
+          <span class="bake__price">£4.20</span>
+          <p>Yesterday's croissant, today's frangipane. The best use of leftovers we know.</p>
+        </article>
+        <article class="bake__item" data-reveal>
+          <h3>Filter coffee</h3>
+          <span class="bake__price">£2.80</span>
+          <p>Roasted four streets away, brewed by the cup. Oat milk, no charge.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section story" id="story">
+    <div class="wrap story__grid">
+      <div class="story__media" data-reveal="fade">
+        <img src="https://images.unsplash.com/photo-1567042661848-7161ce446f85?auto=format&fit=crop&w=1000&q=80"
+             width="1000" height="1333" loading="lazy"
+             alt="A baker holding a loaf of bread straight from the oven">
+      </div>
+      <div class="stack stack--l">
+        <p class="eyebrow">The bakery</p>
+        <h2>Two ovens, one mixer, no shortcuts.</h2>
+        <p class="muted measure">Ember &amp; Rye started in 2019 as a Saturday stall outside the Turner Contemporary, selling forty loaves to people who had come for the sea air. We still bake everything the night before it is sold, in the same two deck ovens, in a shop that used to be a greengrocer.</p>
+        <p class="muted measure">The only things we buy in are flour, butter and coffee. Everything else is time, hands and a cold room set to 4°C.</p>
+        <blockquote>“If it isn't worth getting up at three for, we don't bake it.”<br><span class="small" style="font-style:normal; font-family: var(--font-text); color: var(--ink-3)">Nadia Farrell, head baker</span></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section">
+    <div class="wrap stack stack--l">
+      <div class="grid grid--split" style="--gap: var(--space-l)">
+        <div class="stack">
+          <p class="eyebrow">The shop</p>
+          <h2 class="display-3">Bread on a shelf, coffee on the counter.</h2>
+        </div>
+        <p class="muted measure">Twelve seats, a shared table, and a window that gets the morning sun. Come in, order at the counter, take it wherever you like.</p>
+      </div>
+      <div class="gallery" data-stagger="90">
+        <figure class="figure figure--zoom" data-reveal-mask>
+          <img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&fit=crop&w=1100&q=80"
+               width="1100" height="1375" loading="lazy" alt="Loaves lined up on the bakery's display shelf">
+        </figure>
+        <figure class="figure figure--zoom" data-reveal-mask>
+          <img src="https://images.unsplash.com/photo-1559811814-e2c57b5e69df?auto=format&fit=crop&w=800&q=80"
+               width="800" height="800" loading="lazy" alt="A loaf sliced open beside a bread knife">
+        </figure>
+        <figure class="figure figure--zoom" data-reveal-mask>
+          <img src="https://images.unsplash.com/photo-1566698629409-787a68fc5724?auto=format&fit=crop&w=800&q=80"
+               width="800" height="800" loading="lazy" alt="A basket of assorted breads on the counter">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT + ORDER -->
+  <section class="section" id="visit" style="background: var(--paper-2)">
+    <div class="wrap visit">
+      <div class="stack stack--l">
+        <div class="stack">
+          <p class="eyebrow">Visit</p>
+          <h2 class="display-3">Mill Lane, five minutes from the harbour.</h2>
+          <p class="muted">42 Mill Lane, Margate CT9 1HG. <a class="link" href="https://www.openstreetmap.org/search?query=Mill%20Lane%20Margate" rel="noopener">Open in maps</a></p>
+        </div>
+        <div class="hours">
+          <div><span>Wednesday – Friday</span><span>07:30 – 14:00</span></div>
+          <div><span>Saturday</span><span>07:30 – 15:00</span></div>
+          <div><span>Sunday</span><span>08:00 – 13:00</span></div>
+          <div><span>Monday – Tuesday</span><span>Closed</span></div>
+        </div>
+        <p class="small muted">Or until we sell out, which on Saturdays is usually before two.</p>
+      </div>
+
+      <div class="stack stack--l" id="order">
+        <div class="stack">
+          <p class="eyebrow">Order</p>
+          <h2 class="display-3">Order for collection.</h2>
+          <p class="muted measure">Tell us what you want and when you will be in. Orders close at 18:00 the day before; we reply with a confirmation and a total.</p>
+        </div>
+        <form action="mailto:hello@emberandrye.co.uk" method="post" enctype="text/plain">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="when">Collection</label>
+            <select id="when" name="when">
+              <option>Tomorrow, 07:30 – 10:00</option>
+              <option>Tomorrow, 10:00 – 13:00</option>
+              <option>Saturday, 07:30 – 10:00</option>
+              <option>Saturday, 10:00 – 13:00</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="what">What would you like?</label>
+            <textarea id="what" name="what" placeholder="2 × country sourdough, 6 cardamom buns" required></textarea>
+          </div>
+          <button class="btn" type="submit" data-magnetic="6">Send the order
+            <svg class="icon icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="#">Ember &amp; Rye <small>Margate</small></a>
+      <p class="small" style="margin-block-start: var(--space-s)">42 Mill Lane, Margate CT9 1HG<br>hello@emberandrye.co.uk · <a href="https://instagram.com" rel="noopener">@emberandrye</a></p>
+    </div>
+    <div>
+      <p class="small">Bread out at 07:30.<br>Buns at 08:00 and 11:00.<br>Closed Monday and Tuesday.</p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-block-start: var(--space-l)">
+    <hr class="rule">
+    <p class="tiny" style="margin-block-start: var(--space-s)">Demo template · Ansy Design Kit. Copy and prices are illustrative. Photography: Unsplash (see CREDITS.md).</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/motion.js" defer></script>
+</body>
+</html>

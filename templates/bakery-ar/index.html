@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إمبر آند راي — مخبز صغير في شارع الوصل، دبي</title>
+<meta name="description" content="خبز ساوردو ولفائف هيل وكرواسون بالزبدة، تُخبز ليلاً في دبي. اطلب للاستلام، أو تعال وشاهد ما تبقّى.">
+<meta name="theme-color" content="#b0412a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=80">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<style>
+  /* ---- template: bakery · Arabic RTL · warm editorial palette ---- */
+  h1, h2, h3 { font-weight: 700; }
+  .hero { padding-block-start: clamp(2rem, 4vw, 3.5rem); }
+  .hero__grid { display: grid; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+  @media (min-width: 62rem) { .hero__grid { grid-template-columns: 1fr 1.05fr; } }
+  .hero h1 { font-size: var(--step-6); line-height: 1.12; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero__media { position: relative; }
+  .hero__media img { inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-xs); }
+  @media (min-width: 62rem) {
+    .hero__media { margin-inline-end: calc(var(--gutter) * -1); }
+    .hero__media img { aspect-ratio: 5 / 6; border-start-end-radius: 0; border-end-end-radius: 0; }
+  }
+  .hero__caption {
+    position: absolute;
+    inset-block-end: var(--space-m);
+    inset-inline-start: var(--space-m);
+    background: color-mix(in oklab, var(--paper) 92%, transparent);
+    backdrop-filter: blur(6px);
+    padding: var(--space-2xs) var(--space-s);
+    border-radius: var(--radius-pill);
+    font-size: var(--step--2);
+  }
+
+  .strip { border-block: 1px solid var(--line); padding-block: var(--space-s); font-family: var(--font-display); font-size: var(--step-1); color: var(--ink-2); }
+  .strip .marquee__track span { display: inline-flex; align-items: center; gap: var(--space-m); }
+  .strip .dot { inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+
+  .bake { display: grid; gap: var(--space-l); }
+  @media (min-width: 60rem) { .bake { grid-template-columns: 0.75fr 1.25fr; gap: var(--space-2xl); } }
+  .bake__head { align-self: start; }
+  @media (min-width: 60rem) { .bake__head { position: sticky; inset-block-start: 7rem; } }
+  .bake__item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2xs) var(--space-m);
+    padding-block: var(--space-m);
+    border-block-start: 1px solid var(--line);
+    align-items: baseline;
+    transition: background var(--dur-2) var(--ease-out), padding-inline var(--dur-2) var(--ease-out);
+  }
+  .bake__item:first-child { border-block-start: 0; }
+  .bake__item:hover { background: color-mix(in oklab, var(--paper-2) 60%, transparent); padding-inline: var(--space-s); }
+  .bake__item h3 { font-size: var(--step-2); }
+  .bake__item p { grid-column: 1 / 2; color: var(--ink-2); font-size: var(--step--1); }
+  .bake__price { font-family: var(--font-text); font-size: var(--step--1); font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+  .bake__item.is-out { opacity: 0.55; }
+  .bake__item.is-out .bake__price { text-decoration: line-through; }
+  .tag { display: inline-block; font-size: var(--step--2); color: var(--accent); font-weight: 400; }
+
+  .story { background: var(--paper-2); }
+  .story__grid { display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  @media (min-width: 60rem) { .story__grid { grid-template-columns: 1fr 1fr; } }
+  .story__media { overflow: hidden; border-radius: var(--radius-xs); }
+  .story__media img { inline-size: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .story h2 { font-size: var(--step-4); }
+  .story blockquote {
+    margin: var(--space-l) 0 0;
+    padding-inline-start: var(--space-m);
+    border-inline-start: 1px solid var(--accent);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.5;
+  }
+
+  .gallery { display: grid; gap: var(--space-s); }
+  @media (min-width: 48rem) {
+    .gallery { grid-template-columns: 1.3fr 0.7fr; grid-template-rows: auto auto; }
+    .gallery > :first-child { grid-row: span 2; }
+  }
+  .gallery figure { margin: 0; }
+  .gallery img { inline-size: 100%; block-size: 100%; object-fit: cover; aspect-ratio: 1 / 1; }
+  .gallery > :first-child img { aspect-ratio: 4 / 5; }
+
+  .visit { display: grid; gap: var(--space-2xl); }
+  @media (min-width: 56rem) { .visit { grid-template-columns: 1fr 1fr; } }
+  .hours { display: grid; gap: 0; }
+  .hours div { display: grid; grid-template-columns: 1fr auto; padding-block: var(--space-xs); border-block-start: 1px solid var(--line); font-size: var(--step--1); }
+  .hours div:first-child { border-block-start: 0; }
+  .hours div span:last-child { font-variant-numeric: tabular-nums; color: var(--ink-2); direction: ltr; }
+
+  form { display: grid; gap: var(--space-s); }
+  .field { display: grid; gap: var(--space-3xs); }
+  .field label { font-size: var(--step--1); color: var(--ink-3); }
+  .field input, .field select, .field textarea {
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-xs);
+    padding: 0.8rem 0.9rem;
+    font-size: var(--step-0);
+    transition: border-color var(--dur-1) linear;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); outline: none; }
+  .field textarea { min-block-size: 5.5rem; resize: vertical; }
+  .form-row { display: grid; gap: var(--space-s); }
+  @media (min-width: 30rem) { .form-row { grid-template-columns: 1fr 1fr; } }
+
+  .footer-grid { display: grid; gap: var(--space-l); }
+  @media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.4fr 0.6fr; } }
+</style>
+</head>
+<body data-theme="warm">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<header class="site-header" data-header>
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#">إمبر آند راي <small>دبي</small></a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#bake">قائمة اليوم</a>
+      <a href="#story">المخبز</a>
+      <a href="#visit">زيارتنا</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="#order" data-magnetic="6">اطلب للاستلام
+        <svg class="icon icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="stack stack--l page-enter">
+        <p class="eyebrow">شارع الوصل · جميرا ١ · دبي</p>
+        <h1>نخبز في الرابعة.<br><em>وننفد قبل الظهر.</em></h1>
+        <p class="lede">مخبز صغير بفرنين في شارع الوصل. كل شيء يُعجن باليد، ويُخمّر ليلاً، ويُباع حتى ينتهي.</p>
+        <div class="hero__actions" style="display:flex; flex-wrap:wrap; gap: var(--space-s) var(--space-m); align-items:center">
+          <a class="btn" href="#order" data-magnetic="8">اطلب للاستلام
+            <svg class="icon icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="link" href="#bake">شاهد قائمة اليوم</a>
+        </div>
+      </div>
+      <div class="hero__media" data-reveal="scale">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=80"
+             srcset="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80 800w,
+                     https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=80 1400w"
+             sizes="(min-width: 62rem) 48vw, 92vw" width="1400" height="1680"
+             alt="ثلاثة أرغفة ساوردو بالبذور تبرد على طاولة خشبية" fetchpriority="high">
+        <span class="hero__caption">خبز الأربعاء · يخرج من الفرن الساعة <span dir="ltr">07:10</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="strip" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee__track">
+        <span>خبز الساوردو</span><span class="dot"></span><span>لفائف الهيل</span><span class="dot"></span><span>كرواسون بالزبدة</span><span class="dot"></span><span>خبز الجاودار</span><span class="dot"></span><span>قهوة مقطرة</span><span class="dot"></span>
+      </div>
+      <div class="marquee__track">
+        <span>خبز الساوردو</span><span class="dot"></span><span>لفائف الهيل</span><span class="dot"></span><span>كرواسون بالزبدة</span><span class="dot"></span><span>خبز الجاودار</span><span class="dot"></span><span>قهوة مقطرة</span><span class="dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODAY'S BAKE -->
+  <section class="section" id="bake">
+    <div class="wrap bake">
+      <div class="bake__head stack">
+        <p class="eyebrow">قائمة اليوم</p>
+        <h2 class="display-3">ستة أصناف، وكلها بإتقان.</h2>
+        <p class="muted measure">القائمة تتغير مع الموسم، لا مع الموضة. الخبز يخرج الساعة <span dir="ltr">07:30</span>، واللفائف على دفعتين: <span dir="ltr">08:00</span> و<span dir="ltr">11:00</span>.</p>
+        <p class="small muted">الأسعار للقطعة الواحدة. بطاقة أو نقداً. لا حجز للطاولات.</p>
+      </div>
+
+      <div class="bake__list" data-stagger="70">
+        <article class="bake__item" data-reveal>
+          <h3>خبز الساوردو البلدي</h3>
+          <span class="bake__price"><span dir="ltr">21</span> د.إ</span>
+          <p>تخمير <span dir="ltr">48</span> ساعة، <span dir="ltr">20%</span> طحين كامل، وقشرة تفرقع عند الضغط عليها.</p>
+        </article>
+        <article class="bake__item" data-reveal>
+          <h3>لفائف الهيل</h3>
+          <span class="bake__price"><span dir="ltr">15</span> د.إ</span>
+          <p>تُعقد باليد مرتين في اليوم، بهيل مجروش وزبدة كثيرة.</p>
+        </article>
+        <article class="bake__item" data-reveal>
+          <h3>كرواسون بالزبدة</h3>
+          <span class="bake__price"><span dir="ltr">13</span> د.إ</span>
+          <p>طبقات على مدى ثلاثة أيام بزبدة مخمّرة من مزرعة قريبة.</p>
+        </article>
+        <article class="bake__item is-out" data-reveal>
+          <h3>خبز الجاودار بالكراوية <span class="tag">نفد اليوم</span></h3>
+          <span class="bake__price"><span dir="ltr">23</span> د.إ</span>
+          <p>كثيف، غامق، ويبقى أسبوعاً. يعود الجمعة.</p>
+        </article>
+        <article class="bake__item" data-reveal>
+          <h3>كرواسون باللوز</h3>
+          <span class="bake__price"><span dir="ltr">16</span> د.إ</span>
+          <p>كرواسون الأمس، وكريمة اللوز اليوم. أفضل استخدام لبقايا المخبز.</p>
+        </article>
+        <article class="bake__item" data-reveal>
+          <h3>قهوة مقطرة</h3>
+          <span class="bake__price"><span dir="ltr">11</span> د.إ</span>
+          <p>محمّصة على بعد أربعة شوارع، وتُحضّر بالكوب. حليب الشوفان بلا مقابل.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section story" id="story">
+    <div class="wrap story__grid">
+      <div class="story__media" data-reveal="fade">
+        <img src="https://images.unsplash.com/photo-1567042661848-7161ce446f85?auto=format&fit=crop&w=1000&q=80"
+             width="1000" height="1333" loading="lazy"
+             alt="خبّاز يحمل رغيفاً ساخناً خارجاً من الفرن">
+      </div>
+      <div class="stack stack--l">
+        <p class="eyebrow">المخبز</p>
+        <h2>فرنان، وخلاط واحد، وبلا اختصارات.</h2>
+        <p class="muted measure">بدأ إمبر آند راي عام <span dir="ltr">2019</span> كطاولة سبت في سوق القوز، نبيع أربعين رغيفاً لمن جاء يشمّ هواء البحر. ما زلنا نخبز كل شيء في الليلة السابقة لبيعه، في الفرنين نفسهما، في دكان كان بقالة حي.</p>
+        <p class="muted measure">كل ما نشتريه من الخارج هو الطحين والزبدة والقهوة. وما تبقّى هو وقت وأيدٍ وغرفة تبريد على <span dir="ltr">4°C</span>.</p>
+        <blockquote>«إن لم يكن يستحق أن نستيقظ في الثالثة من أجله، فلا نخبزه.»<br><span class="small" style="color: var(--ink-3)">نادية فاريل، رئيسة الخبّازين</span></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section">
+    <div class="wrap stack stack--l">
+      <div class="grid grid--split" style="--gap: var(--space-l)">
+        <div class="stack">
+          <p class="eyebrow">الدكان</p>
+          <h2 class="display-3">خبز على الرف، وقهوة على الطاولة.</h2>
+        </div>
+        <p class="muted measure">اثنا عشر مقعداً، وطاولة مشتركة، ونافذة تصلها شمس الصباح. ادخل، واطلب من الكاونتر، واجلس حيث تشاء.</p>
+      </div>
+      <div class="gallery" data-stagger="90">
+        <figure class="figure figure--zoom" data-reveal-mask>
+          <img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&fit=crop&w=1100&q=80"
+               width="1100" height="1375" loading="lazy" alt="أرغفة مصفوفة على رف العرض في المخبز">
+        </figure>
+        <figure class="figure figure--zoom" data-reveal-mask>
+          <img src="https://images.unsplash.com/photo-1559811814-e2c57b5e69df?auto=format&fit=crop&w=800&q=80"
+               width="800" height="800" loading="lazy" alt="رغيف مقطوع بجانب سكين خبز">
+        </figure>
+        <figure class="figure figure--zoom" data-reveal-mask>
+          <img src="https://images.unsplash.com/photo-1566698629409-787a68fc5724?auto=format&fit=crop&w=800&q=80"
+               width="800" height="800" loading="lazy" alt="سلة فيها أنواع خبز متعددة">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT + ORDER -->
+  <section class="section" id="visit" style="background: var(--paper-2)">
+    <div class="wrap visit">
+      <div class="stack stack--l">
+        <div class="stack">
+          <p class="eyebrow">الزيارة</p>
+          <h2 class="display-3">شارع الوصل، على خمس دقائق من البحر.</h2>
+          <p class="muted">شارع الوصل، جميرا ١، دبي. <a class="link" href="https://www.openstreetmap.org/search?query=Al%20Wasl%20Road%20Jumeirah%201%20Dubai" rel="noopener">افتح الخريطة</a></p>
+        </div>
+        <div class="hours">
+          <div><span>الأربعاء – الجمعة</span><span>07:30 – 14:00</span></div>
+          <div><span>السبت</span><span>07:30 – 15:00</span></div>
+          <div><span>الأحد</span><span>08:00 – 13:00</span></div>
+          <div><span>الاثنين والثلاثاء</span><span>مغلق</span></div>
+        </div>
+        <p class="small muted">أو حتى ننفد، وهو ما يحدث يوم السبت قبل الثانية عادةً.</p>
+      </div>
+
+      <div class="stack stack--l" id="order">
+        <div class="stack">
+          <p class="eyebrow">الطلب</p>
+          <h2 class="display-3">اطلب للاستلام.</h2>
+          <p class="muted measure">أخبرنا بما تريد ومتى ستأتي. تُغلق الطلبات الساعة <span dir="ltr">18:00</span> من اليوم السابق، ونرد بتأكيد الطلب والمجموع.</p>
+        </div>
+        <form action="mailto:hello@emberandrye.ae" method="post" enctype="text/plain">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">الاسم</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="phone">الهاتف</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="when">وقت الاستلام</label>
+            <select id="when" name="when">
+              <option>غداً، 07:30 – 10:00</option>
+              <option>غداً، 10:00 – 13:00</option>
+              <option>السبت، 07:30 – 10:00</option>
+              <option>السبت، 10:00 – 13:00</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="what">ماذا تريد؟</label>
+            <textarea id="what" name="what" placeholder="رغيفان ساوردو، وست لفائف هيل" required></textarea>
+          </div>
+          <button class="btn" type="submit" data-magnetic="6">أرسل الطلب
+            <svg class="icon icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="#">إمبر آند راي <small>دبي</small></a>
+      <p class="small" style="margin-block-start: var(--space-s)">شارع الوصل، جميرا ١، دبي<br>hello@emberandrye.ae · <a href="https://instagram.com" rel="noopener">@emberandrye</a></p>
+    </div>
+    <div>
+      <p class="small">الخبز يخرج <span dir="ltr">07:30</span>.<br>اللفائف <span dir="ltr">08:00</span> و<span dir="ltr">11:00</span>.<br>مغلق الاثنين والثلاثاء.</p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-block-start: var(--space-l)">
+    <hr class="rule">
+    <p class="tiny" style="margin-block-start: var(--space-s)">قالب تجريبي · Ansy Design Kit. النصوص والأسعار للعرض. الصور: Unsplash (انظر CREDITS.md).</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/motion.js" defer></script>
+</body>
+</html>
