@@ -1,14 +1,13 @@
 import { Reveal, MaskReveal, Magnetic, Parallax, Reactive, Progress, useScrolled } from "./components/motion.jsx";
 
-const u = (id, w, q = 62) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&fm=webp&w=${w}&q=${q}`;
+const img = (slug, w) => `/ansy-design-kit/assets/img/${slug}-${w}.webp`;
+const set = (slug, widths) => widths.map((w) => `${img(slug, w)} ${w}w`).join(", ");
 
 const IMG = {
-  hero: { id: "photo-1629909613654-28e377c37b09", widths: [640, 900, 1200] },
-  plan: u("photo-1777331903190-341a3dd0441b", 820),
-  patient: u("photo-1489278353717-f64c6ee8a4d2", 760),
+  hero: { src: img("dental-hero", 1200), set: set("dental-hero", [480, 800, 1200]) },
+  plan: { src: img("dental-plan", 1200), set: set("dental-plan", [480, 800, 1200]) },
+  patient: { src: img("dental-detail", 800), set: set("dental-detail", [480, 800]) },
 };
-const heroSet = IMG.hero.widths.map((w) => `${u(IMG.hero.id, w)} ${w}w`).join(", ");
 
 const treatments = [
   { price: "£65 · 30 minutes", title: "Check-ups & hygiene", body: "An exam, a clean, and a written plan. No treatment is booked on the day unless you ask for it." },
@@ -112,8 +111,8 @@ export default function App() {
             <Reactive className="relative">
               <Reveal variant="scale" className="figure aspect-[4/5] max-lg:aspect-[4/3]">
                 <img
-                  src={u(IMG.hero.id, 900)}
-                  srcSet={heroSet}
+                  src={IMG.hero.src}
+                  srcSet={IMG.hero.set}
                   sizes="(min-width: 60rem) 44vw, 92vw"
                   width="1200"
                   height="1500"
@@ -202,7 +201,9 @@ export default function App() {
               <div className="min-h-full">
                 <Parallax factor={0.06}>
                   <img
-                    src={IMG.patient}
+                    src={IMG.patient.src}
+                    srcSet={IMG.patient.set}
+                    sizes="(min-width: 64rem) 50vw, 100vw"
                     width="1000"
                     height="750"
                     loading="lazy"
@@ -259,8 +260,8 @@ export default function App() {
                   Every price below is the whole price. If a treatment needs more than one visit, the total is agreed before the first one.
                 </p>
               </div>
-              <MaskReveal className="figure">
-                <img src={IMG.plan} width="1100" height="733" loading="lazy" alt="A dentist talking a patient through a treatment plan" />
+              <MaskReveal className="figure aspect-[3/2]">
+                <img src={IMG.plan.src} srcSet={IMG.plan.set} sizes="(min-width: 60rem) 44vw, 92vw" width="1100" height="733" loading="lazy" alt="A dentist talking a patient through a treatment plan" />
               </MaskReveal>
             </div>
             <div>
