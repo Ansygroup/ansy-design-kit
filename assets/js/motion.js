@@ -1,7 +1,7 @@
 /* ============================================================
    ANSY DESIGN KIT — motion layer
    ~4KB, no dependencies. Everything degrades to a static page.
-   Hooks: [data-reveal] [data-reveal-mask] [data-stagger]
+   Hooks: [data-reveal] [data-reveal-mask] [data-stagger] [data-scroll] [data-unclip]
           [data-parallax] [data-magnetic] [data-header]
    ============================================================ */
 (function () {
@@ -10,6 +10,24 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   var prefersReduced = function () { return reduced.matches; };
   var supportsIO = "IntersectionObserver" in window;
+
+  /* ---------- 0. clip + rise reveals (CSS transitions, .is-in) ---------- */
+  function initClip() {
+    var nodes = document.querySelectorAll("[data-scroll], [data-unclip]");
+    if (!nodes.length) return;
+    if (!supportsIO || prefersReduced()) {
+      nodes.forEach(function (n) { n.classList.add("is-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px", threshold: 0 });
+    nodes.forEach(function (n) { io.observe(n); });
+  }
 
   /* ---------- 1. scroll reveal ---------- */
   function initReveal() {
@@ -280,6 +298,7 @@
     initPageEnter();
     initStagger();
     initReveal();
+    initClip();
     initParallax();
     initMagnetic();
     initHeader();
