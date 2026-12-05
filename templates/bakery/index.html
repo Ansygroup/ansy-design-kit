@@ -130,6 +130,24 @@
 
   .footer-grid { display: grid; gap: var(--space-l); }
   @media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.4fr 0.6fr; } }
+  /* ---- hero motion: load choreography, scroll drift, pointer tilt ---- */
+  .hero__tilt { perspective: 1000px; }
+  .hero__drift { will-change: transform; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .eyebrow, .hero .lede, .hero__actions { opacity: 0; }
+    .is-loaded .hero .eyebrow { animation: rise-in 700ms var(--ease-out) 120ms forwards; }
+    .is-loaded .hero .lede { animation: rise-in 800ms var(--ease-out) 820ms forwards; }
+    .is-loaded .hero__actions { animation: rise-in 800ms var(--ease-out) 960ms forwards; }
+    .is-loaded .hero__media { animation: media-in 1000ms var(--ease-out) 300ms forwards; }
+  }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes media-in { from { opacity: 0; transform: scale(1.04) translateY(22px); } to { opacity: 1; transform: none; } }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__drift { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
+      @keyframes hero-drift { from { transform: translateY(0) scale(1); } to { transform: translateY(-7vh) scale(0.94); } }
+    }
+  }
 </style>
 </head>
 <body data-theme="warm">
@@ -169,10 +187,14 @@
         </div>
       </div>
       <div class="hero__media" data-reveal="scale" data-reactive>
+        <div class="hero__drift">
+        <div class="hero__tilt" data-tilt>
         <img src="/ansy-design-kit/assets/img/bakery-hero-1000.webp"
              srcset="/ansy-design-kit/assets/img/bakery-hero-480.webp 480w, /ansy-design-kit/assets/img/bakery-hero-800.webp 800w, /ansy-design-kit/assets/img/bakery-hero-1000.webp 1000w"
              sizes="(min-width: 62rem) 48vw, 92vw" width="1400" height="1680"
              alt="Three loaves of seeded sourdough cooling on a wooden bench" fetchpriority="high">
+        </div>
+        </div>
         <span class="hero__caption">Wednesday's bake · out of the oven at 07:10</span>
       </div>
     </div>
