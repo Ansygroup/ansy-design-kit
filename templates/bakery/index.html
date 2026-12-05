@@ -154,6 +154,7 @@
   .small { max-width: 46ch; }
   .tiny { max-width: 56ch; }
   .bake__item p { max-width: 46ch; }
+  .order-call { display: inline-flex; align-items: center; min-block-size: 44px; }
 </style>
 <script type="application/ld+json">
 {
@@ -165,8 +166,10 @@
     "@type": "PostalAddress",
     "streetAddress": "Mill Lane",
     "addressLocality": "Margate",
+    "postalCode": "CT9 1HG",
     "addressCountry": "GB"
-  }
+  },
+  "telephone": "+441632960214"
 }
 </script>
 </head>
@@ -334,6 +337,8 @@
           <p class="eyebrow">Visit</p>
           <h2 class="display-3">Mill Lane, five minutes from the harbour.</h2>
           <p class="muted">42 Mill Lane, Margate CT9 1HG. <a class="link" href="https://www.openstreetmap.org/search?query=Mill%20Lane%20Margate" rel="noopener">Open in maps</a></p>
+          <!-- 01632 960 214 sits in Ofcom's range reserved for drama, so the demo number is never someone's real line -->
+          <p class="muted">Call <a class="link" href="tel:+441632960214">01632 960 214</a> if you want something put aside.</p>
         </div>
         <div class="hours">
           <div><span>Wednesday – Friday</span><span>07:30 – 14:00</span></div>
@@ -349,6 +354,7 @@
           <p class="eyebrow">Order</p>
           <h2 class="display-3">Order for collection.</h2>
           <p class="muted measure">Tell us what you want and when you will be in. Orders close at 18:00 the day before; we reply with a confirmation and a total.</p>
+          <p class="muted measure">In a hurry? <a class="link order-call" href="tel:+441632960214">Call 01632 960 214</a> and we will write the order down for you.</p>
         </div>
         <form action="mailto:hello@emberandrye.co.uk" method="post" enctype="text/plain">
           <div class="form-row">
@@ -388,7 +394,7 @@
   <div class="wrap footer-grid">
     <div>
       <a class="brand" href="#"><svg class="mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M44 152 V120 A56 56 0 0 1 100 64 H156 A56 56 0 0 1 212 120 V152 A56 56 0 0 1 156 208 H100 A56 56 0 0 1 44 152 Z M85.9 161.2 A5 5 0 0 1 78.1 154.8 L106.1 120.8 A5 5 0 0 1 113.9 127.2 Z M117.9 161.2 A5 5 0 0 1 110.1 154.8 L138.1 120.8 A5 5 0 0 1 145.9 127.2 Z M149.9 161.2 A5 5 0 0 1 142.1 154.8 L170.1 120.8 A5 5 0 0 1 177.9 127.2 Z" /></svg>Ember &amp; Rye <small>Margate</small></a>
-      <p class="small" style="margin-block-start: var(--space-s)">42 Mill Lane, Margate CT9 1HG<br>hello@emberandrye.co.uk · <a href="https://instagram.com" rel="noopener">@emberandrye</a></p>
+      <p class="small" style="margin-block-start: var(--space-s)">42 Mill Lane, Margate CT9 1HG<br><a href="tel:+441632960214">01632 960 214</a> · hello@emberandrye.co.uk · <a href="https://instagram.com" rel="noopener">@emberandrye</a></p>
     </div>
     <div>
       <p class="small">Bread out at 07:30.<br>Buns at 08:00 and 11:00.<br>Closed Monday and Tuesday.</p>
