@@ -134,6 +134,20 @@
       @keyframes hero-drift { from { transform: scale(1.08) translateY(0); } to { transform: scale(1.08) translateY(-5vh); } }
     }
   }
+  /* ---- hanging ring: follows the pointer on desktop, still on touch and reduced motion ---- */
+  .hang { position: absolute; inset-block-start: 0; inset-inline-end: clamp(2rem, 8vw, 8.5rem); z-index: 2;
+    display: grid; justify-items: center; transform-origin: 50% 0; will-change: transform; pointer-events: none; }
+  .hang__cord { inline-size: 1px; block-size: clamp(4rem, 9vh, 7rem);
+    background: linear-gradient(to bottom, var(--accent), color-mix(in oklab, var(--accent) 35%, transparent)); }
+  .hang__ring { inline-size: clamp(3.5rem, 6vw, 5rem); aspect-ratio: 1; border-radius: 50%;
+    border: 2px solid var(--accent); margin-block-start: -1px;
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 10%, transparent); }
+  @media (max-width: 47.99rem) {
+    .hang { inset-inline-end: 1.25rem; }
+    .hang__cord { block-size: 3rem; }
+    .hang__ring { inline-size: 3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hang { transform: none !important; } }
   /* text measure: ch caps so no line runs past ~68 characters at 1440 */
   .measure { max-width: 54ch; }
   .muted { max-width: 54ch; }
@@ -202,6 +216,10 @@
       <img src="/ansy-design-kit/assets/img/law-hero-1600.webp"
            srcset="/ansy-design-kit/assets/img/law-hero-480.webp 480w, /ansy-design-kit/assets/img/law-hero-800.webp 800w, /ansy-design-kit/assets/img/law-hero-1600.webp 1600w" sizes="100vw"
            width="1600" height="1067" alt="" fetchpriority="high">
+    </div>
+    <div class="hang" data-hang aria-hidden="true">
+      <span class="hang__cord"></span>
+      <span class="hang__ring"></span>
     </div>
     <div class="wrap hero__inner page-enter">
       <p class="eyebrow">Family · Commercial · Property — Manchester</p>
@@ -424,6 +442,14 @@
   </div>
 </footer>
 
+<script>
+  document.addEventListener('spring:ready', function () {
+    var el = document.querySelector('[data-hang]');
+    if (!el || !window.SpringKit) return;
+    SpringKit.Pointer(el.closest('.hero'), el, { prop: 'rotate', min: -7, max: 7, config: { tension: 120, friction: 18 } });
+  });
+</script>
+<script src="../../assets/js/spring.js" defer></script>
 <script src="../../assets/js/motion.js" defer></script>
 </body>
 </html>
