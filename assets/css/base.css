@@ -190,9 +190,9 @@ html[dir="rtl"] .icon--directional { transform: scaleX(-1); }
   letter-spacing: var(--tracking-display);
   text-decoration: none;
 }
-.brand .mark { width: 1.2em; height: 1.2em; flex: none; margin-inline-end: 0.45rem; }
-.brand small { font-family: var(--font-text); font-size: var(--step--2); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-3); }
-html[lang="ar"] .brand .mark { width: 1.2em; height: 1.2em; flex: none; margin-inline-end: 0.45rem; }
+.brand .mark { width: 2rem; height: 2rem; flex: none; margin-inline-end: 0.4rem; }
+.brand small { white-space: nowrap; font-family: var(--font-text); font-size: var(--step--2); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-3); }
+html[lang="ar"] .brand .mark { width: 2rem; height: 2rem; flex: none; margin-inline-end: 0.4rem; }
 .brand small { letter-spacing: 0; text-transform: none; }
 .nav { display: none; gap: var(--space-m); font-size: var(--step--1); }
 @media (min-width: 60rem) { .nav { display: flex; } }
@@ -301,7 +301,7 @@ html[dir="rtl"] .marquee__track { animation-name: marquee-rtl; }
 @media (max-width: 47.99rem) {
   .site-header__inner { padding-block: var(--space-xs); gap: var(--space-s); }
   .brand { white-space: nowrap; font-size: var(--step-0); }
-  .brand .mark { width: 1.2em; height: 1.2em; flex: none; margin-inline-end: 0.45rem; }
+  .brand .mark { width: 2rem; height: 2rem; flex: none; margin-inline-end: 0.4rem; }
 .brand small { display: none; }
   .header-actions .link { display: none; }
   .header-actions .btn { padding: 0.7rem 1rem; font-size: var(--step--2); white-space: nowrap; }
