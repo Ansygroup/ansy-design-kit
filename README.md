@@ -112,3 +112,7 @@ Measured on the deployed pages, not on the source. "Mobile" is the transfer a 39
 | Dental clinic, React | 82 kB | 53 kB | 135 kB | see report |
 
 Photography is the budget. Each photo is re-encoded to WebP at the width it is displayed at, and the hero preload carries the same `imagesrcset` so the browser never downloads two sizes of the same picture.
+
+## Fonts
+
+All type is self-hosted Google Fonts, latin or arabic subsets, chosen per industry in `type-library.md`. Thmanyah (خط ثمانية) is **not** embedded anywhere in this kit and must not be: its licence forbids redistributing or hosting the files, web embedding included. See the note in `type-library.md`.
