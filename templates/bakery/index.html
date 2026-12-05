@@ -148,6 +148,45 @@
       @keyframes hero-drift { from { transform: translateY(0) scale(1); } to { transform: translateY(-7vh) scale(0.94); } }
     }
   }
+  /* ---- ring hero: rotating bake ring, tone + headline + price switch together ---- */
+  .hero--ring { background: var(--tone); transition: background-color 700ms var(--ease-out); }
+  .hero--ring .hero__media { display: grid; justify-items: center; gap: var(--space-s); }
+  .hero--ring .hero__caption { position: static; inset: auto; }
+  .hero__kicker { font-family: var(--font-display); font-size: var(--step-1); color: var(--ink-2); }
+  .hero__kicker em { font-style: italic; }
+  .hero__title { font-size: clamp(3.1rem, 5.2vw, 4.6rem); font-weight: 300; line-height: 1.02; transition: opacity 320ms var(--ease-out); }
+  .hero__desc { transition: opacity 320ms var(--ease-out); }
+  .hero__price { font-family: var(--font-display); font-size: var(--step-2); }
+  .hero__price-note { font-family: var(--font-body); font-size: var(--step--1); color: var(--ink-3); letter-spacing: 0.02em; }
+  .ring { position: relative; display: grid; place-items: center; aspect-ratio: 1; inline-size: min(100%, 34rem); margin-inline: auto; }
+  .ring__core { position: relative; inline-size: 56%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; z-index: 1; }
+  .ring__core img { inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 50%; }
+  .ring__list { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none;
+    transform: rotate(calc(var(--step, 0) * -60deg)); transition: transform 900ms var(--ease-out); }
+  .ring__li { position: absolute; inline-size: 0; block-size: 0; }
+  .ring__li:nth-child(1) { inset-block-start: 50%; inset-inline-start: 90%; }
+  .ring__li:nth-child(2) { inset-block-start: 15.4%; inset-inline-start: 70%; }
+  .ring__li:nth-child(3) { inset-block-start: 15.4%; inset-inline-start: 30%; }
+  .ring__li:nth-child(4) { inset-block-start: 50%; inset-inline-start: 10%; }
+  .ring__li:nth-child(5) { inset-block-start: 84.6%; inset-inline-start: 30%; }
+  .ring__li:nth-child(6) { inset-block-start: 84.6%; inset-inline-start: 70%; }
+  .ring__item { position: absolute; inset-block-start: 0; inset-inline-start: 0;
+    transform: translate(-50%, -50%) rotate(calc(var(--step, 0) * 60deg));
+    transition: transform 900ms var(--ease-out), background-color 320ms var(--ease-out), color 320ms var(--ease-out);
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    min-block-size: 44px; padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
+    background: color-mix(in oklab, var(--paper) 88%, transparent); color: var(--ink-2);
+    font-size: var(--step--1); line-height: 1.15; cursor: pointer; white-space: nowrap; }
+  .ring__item:hover, .ring__item:focus-visible { border-color: var(--accent); color: var(--ink); }
+  .ring__item.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (max-width: 47.99rem) {
+    .ring { inline-size: min(100%, 21rem); }
+    .ring__core { inline-size: 50%; }
+    .ring__item { padding: 0.45rem 0.7rem; font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero--ring, .hero__title, .hero__desc, .ring__list, .ring__item { transition: none !important; }
+  }
   /* text measure: ch caps so no line runs past ~68 characters at 1440 */
   .measure { max-width: 54ch; }
   .muted { max-width: 54ch; }
@@ -196,12 +235,14 @@
 <main id="main">
 
   <!-- HERO -->
-  <section class="hero" data-spotlight>
+  <section class="hero hero--ring" data-spotlight data-hero-ring style="--tone: #f4e8d4">
     <div class="wrap hero__grid">
       <div class="stack stack--l page-enter">
         <p class="eyebrow">42 Mill Lane · Margate</p>
-        <h1>Baked at four.<br><em>Gone by noon.</em></h1>
-        <p class="lede">A two-oven bakery on Mill Lane. Everything is mixed by hand, proved overnight, and sold until it runs out.</p>
+        <p class="hero__kicker"><em>Baked at four. Gone by noon.</em></p>
+        <h1 class="hero__title" data-ring-title aria-live="polite">Country sourdough</h1>
+        <p class="lede hero__desc" data-ring-desc>48-hour prove, 20% wholemeal, a crust that crackles when you press it.</p>
+        <p class="hero__price"><span data-ring-price>£5.50</span> <span class="hero__price-note">per item</span></p>
         <div class="hero__actions" style="display:flex; flex-wrap:wrap; gap: var(--space-s) var(--space-m); align-items:center">
           <a class="btn" href="#order" data-magnetic="8">Order for collection
             <svg class="icon icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -209,14 +250,22 @@
           <a class="link" href="#bake">See today's bake</a>
         </div>
       </div>
-      <div class="hero__media" data-reveal="scale" data-reactive>
-        <div class="hero__drift">
-        <div class="hero__tilt" data-tilt>
-        <img src="/ansy-design-kit/assets/img/bakery-hero-1000.webp"
-             srcset="/ansy-design-kit/assets/img/bakery-hero-480.webp 480w, /ansy-design-kit/assets/img/bakery-hero-800.webp 800w, /ansy-design-kit/assets/img/bakery-hero-1000.webp 1000w"
-             sizes="(min-width: 62rem) 48vw, 92vw" width="1400" height="1680"
-             alt="Three loaves of seeded sourdough cooling on a wooden bench" fetchpriority="high">
-        </div>
+      <div class="hero__media" data-reveal="scale">
+        <div class="ring" data-ring>
+          <div class="ring__core">
+            <img src="/ansy-design-kit/assets/img/bakery-hero-1000.webp"
+                 srcset="/ansy-design-kit/assets/img/bakery-hero-480.webp 480w, /ansy-design-kit/assets/img/bakery-hero-800.webp 800w, /ansy-design-kit/assets/img/bakery-hero-1000.webp 1000w"
+                 sizes="(min-width: 62rem) 26vw, 58vw" width="1400" height="1680"
+                 alt="Three loaves of seeded sourdough cooling on a wooden bench" fetchpriority="high">
+          </div>
+          <ul class="ring__list" data-ring-list>
+          <li class="ring__li" style="--i:0"><button class="ring__item is-active" type="button" data-ring-item aria-label="Country sourdough" data-name="Country sourdough" data-desc="48-hour prove, 20% wholemeal, a crust that crackles when you press it." data-price="£5.50" data-tone="#f4e8d4">Sourdough</button></li>
+          <li class="ring__li" style="--i:1"><button class="ring__item" type="button" data-ring-item aria-label="Cardamom buns" data-name="Cardamom buns" data-desc="Knotted by hand, twice a day, with cracked cardamom and a lot of butter." data-price="£3.80" data-tone="#f2ded0">Cardamom</button></li>
+          <li class="ring__li" style="--i:2"><button class="ring__item" type="button" data-ring-item aria-label="Butter croissant" data-name="Butter croissant" data-desc="Laminated over three days with cultured butter from a farm near Canterbury." data-price="£3.40" data-tone="#f6ecdc">Croissant</button></li>
+          <li class="ring__li" style="--i:3"><button class="ring__item" type="button" data-ring-item aria-label="Rye &amp; caraway" data-name="Rye &amp; caraway" data-desc="Dense, dark, keeps for a week. Back on Friday." data-price="£6.00" data-tone="#e9dcc4">Rye</button></li>
+          <li class="ring__li" style="--i:4"><button class="ring__item" type="button" data-ring-item aria-label="Almond croissant" data-name="Almond croissant" data-desc="Yesterday's croissant, today's frangipane. The best use of leftovers we know." data-price="£4.20" data-tone="#f3e4ce">Almond</button></li>
+          <li class="ring__li" style="--i:5"><button class="ring__item" type="button" data-ring-item aria-label="Filter coffee" data-name="Filter coffee" data-desc="Roasted four streets away, brewed by the cup. Oat milk, no charge." data-price="£2.80" data-tone="#ede1cf">Coffee</button></li>
+          </ul>
         </div>
         <span class="hero__caption">Wednesday's bake · out of the oven at 07:10</span>
       </div>
@@ -406,6 +455,44 @@
   </div>
 </footer>
 
+<script>
+  (function () {
+    var ring = document.querySelector('[data-ring]');
+    if (!ring) return;
+    var hero = document.querySelector('[data-hero-ring]');
+    var list = ring.querySelector('[data-ring-list]');
+    var items = [].slice.call(ring.querySelectorAll('[data-ring-item]'));
+    var title = hero.querySelector('[data-ring-title]');
+    var desc = hero.querySelector('[data-ring-desc]');
+    var price = hero.querySelector('[data-ring-price]');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var i = 0, timer = null, paused = false;
+    function set(n) {
+      i = (n + items.length) % items.length;
+      list.style.setProperty('--step', String(-i));
+      items.forEach(function (el, k) { el.classList.toggle('is-active', k === i); });
+      var d = items[i].dataset;
+      title.textContent = d.name;
+      desc.textContent = d.desc;
+      price.textContent = d.price;
+      hero.style.setProperty('--tone', d.tone);
+    }
+    function start() {
+      if (reduce) return;
+      clearInterval(timer);
+      timer = setInterval(function () { if (!paused) set(i + 1); }, 4500);
+    }
+    items.forEach(function (el, k) {
+      el.addEventListener('click', function () { set(k); start(); });
+    });
+    ring.addEventListener('mouseenter', function () { paused = true; });
+    ring.addEventListener('mouseleave', function () { paused = false; });
+    ring.addEventListener('focusin', function () { paused = true; });
+    ring.addEventListener('focusout', function () { paused = false; });
+    document.addEventListener('visibilitychange', function () { paused = document.hidden; });
+    start();
+  })();
+</script>
 <script src="../../assets/js/motion.js" defer></script>
 </body>
 </html>
