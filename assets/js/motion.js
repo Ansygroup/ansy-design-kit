@@ -244,8 +244,39 @@
     nodes.forEach(function (n) { io.observe(n); });
   }
 
+  /* ---------- 12. splash ---------- */
+  function initSplash() {
+    var el = document.querySelector("[data-splash]");
+    if (!el) return;
+    var done = function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+      document.documentElement.classList.remove("is-splashing");
+    };
+    if (prefersReduced()) { done(); return; }
+    try { if (sessionStorage.getItem("ansy-splash") === "1") { done(); return; } } catch (e) {}
+
+    document.documentElement.classList.add("is-splashing");
+    var count = el.querySelector("[data-splash-count]");
+    var start = null;
+    var dur = 700;
+    function step(t) {
+      if (start === null) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      if (count) count.textContent = String(Math.round(100 * eased));
+      if (p < 1) { requestAnimationFrame(step); return; }
+      el.classList.add("is-splash-out");
+      setTimeout(function () {
+        try { sessionStorage.setItem("ansy-splash", "1"); } catch (e) {}
+        done();
+      }, 620);
+    }
+    requestAnimationFrame(step);
+  }
+
   /* ---------- boot ---------- */
   function boot() {
+    initSplash();
     initPageEnter();
     initStagger();
     initReveal();
