@@ -281,12 +281,33 @@
     };
   }
 
+  /* ---- Marquee: continuous strip driven by the shared ticker ---- */
+  function Marquee(el, opts) {
+    opts = opts || {};
+    var speed = opts.speed || 40;            /* px per second */
+    var dir = opts.direction === 'rtl' ? 1 : -1;
+    if (reduced.matches) return { stop: function () {} };
+    var offset = 0;
+    var width = el.scrollWidth / 2 || 1;
+    return {
+      stop: subscribe(function (dt) {
+        offset += dir * speed * (dt / 1000);
+        if (offset <= -width) offset += width;
+        if (offset >= 0) offset -= width;
+        el.style.transform = 'translateX(' + offset.toFixed(1) + 'px)';
+        return true;
+      })
+    };
+  }
+
+
   global.SpringKit = {
     Inview: Inview,
     SpringTrigger: SpringTrigger,
     Hover: Hover,
     Handle: Handle,
     Pointer: Pointer,
+    Marquee: Marquee,
     subscribe: subscribe,
     reduced: reduced,
     mobile: mobile
