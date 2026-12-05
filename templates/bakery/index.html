@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('motion');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ember &amp; Rye — a small bakery on Mill Lane, Margate</title>
 <meta name="description" content="Sourdough, croissants and cardamom buns baked overnight in Margate. Order for collection, or come and see what is left.">
@@ -26,6 +27,9 @@
 <link rel="stylesheet" href="../../assets/css/base.css?v=20261205d">
 <style>
   /* ---- template: bakery · warm editorial palette ---- */
+  @media (prefers-reduced-motion: no-preference) {
+    .motion .hero .eyebrow, .motion .hero .lede, .motion .hero__actions, .motion .hero__media { opacity: 0; }
+  }
   .hero { padding-block-start: clamp(2rem, 4vw, 3.5rem); }
   .hero__grid { display: grid; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
   @media (min-width: 62rem) { .hero__grid { grid-template-columns: 1fr 1.05fr; } }
@@ -133,21 +137,6 @@
   /* ---- hero motion: load choreography, scroll drift, pointer tilt ---- */
   .hero__tilt { perspective: 1000px; }
   .hero__drift { will-change: transform; }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero .eyebrow, .hero .lede, .hero__actions { opacity: 0; }
-    .is-loaded .hero .eyebrow { animation: rise-in 700ms var(--ease-out) 120ms forwards; }
-    .is-loaded .hero .lede { animation: rise-in 800ms var(--ease-out) 820ms forwards; }
-    .is-loaded .hero__actions { animation: rise-in 800ms var(--ease-out) 960ms forwards; }
-    .is-loaded .hero__media { animation: media-in 1000ms var(--ease-out) 300ms forwards; }
-  }
-  @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  @keyframes media-in { from { opacity: 0; transform: scale(1.04) translateY(22px); } to { opacity: 1; transform: none; } }
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .hero__drift { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
-      @keyframes hero-drift { from { transform: translateY(0) scale(1); } to { transform: translateY(-7vh) scale(0.94); } }
-    }
-  }
   /* ---- ring hero: rotating bake ring, tone + headline + price switch together ---- */
   .hero--ring { background: var(--tone); transition: background-color 700ms var(--ease-out); }
   .hero--ring .hero__media { display: grid; justify-items: center; gap: var(--space-s); }
@@ -494,6 +483,32 @@
     start();
   })();
 </script>
+<script>
+  /* motion-init: hero choreography on the shared spring binding */
+  document.addEventListener('spring:ready', function () {
+    var K = window.SpringKit, hero = document.querySelector('.hero');
+    var rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+    document.querySelectorAll('.marquee__track').forEach(function (t) {
+      K.Marquee(t, { speed: 38, direction: rtl ? 'rtl' : 'ltr' });
+    });
+    if (hero) {
+      [[ '.eyebrow', 120 ], [ '.lede', 820 ], [ '.hero__actions', 960 ]].forEach(function (pair) {
+        var el = hero.querySelector(pair[0]);
+        if (el) K.Inview(el, { from: { y: 16, opacity: 0 }, to: { y: 0, opacity: 1 }, delayIn: pair[1], threshold: 0.05 });
+      });
+      var media = hero.querySelector('.hero__media');
+      if (media) K.Inview(media, { from: { y: 22, opacity: 0, scale: 1.04 }, to: { y: 0, opacity: 1, scale: 1 }, delayIn: 300, threshold: 0.05 });
+    }
+    var drift = document.querySelector('[data-drift]');
+    if (drift) {
+      var isBg = drift.classList.contains('hero__bg');
+      K.SpringTrigger(drift, isBg
+        ? { from: { y: 0, scale: 1.08 }, to: { y: -45, scale: 1.08 }, mode: 'scrub' }
+        : { from: { y: 0, scale: 1 }, to: { y: -56, scale: 0.94 }, mode: 'scrub' });
+    }
+  });
+</script>
+<script src="../../assets/js/spring.js" defer></script>
 <script src="../../assets/js/motion.js" defer></script>
 </body>
 </html>
