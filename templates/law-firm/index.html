@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('motion');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halloran &amp; Pike — solicitors in Manchester</title>
 <meta name="description" content="A small Manchester practice for family, commercial and property disputes. One solicitor from first call to final order.">
@@ -26,12 +27,14 @@
 <link rel="stylesheet" href="../../assets/css/base.css?v=20261205d">
 <style>
   /* ---- template: law firm · dark cinematic palette ---- */
+  @media (prefers-reduced-motion: no-preference) {
+    .motion .hero .eyebrow, .motion .hero .lede, .motion .hero__actions, .motion .hero__media { opacity: 0; }
+  }
   :root { --font-display: "Instrument Serif", Georgia, serif; --leading-display: 0.95; --tracking-display: -0.01em; }
 
   .hero { position: relative; min-block-size: min(84svh, 46rem); display: grid; align-items: end; overflow: hidden; }
   .hero__bg { position: absolute; inset: 0; z-index: 0; }
-  .hero__bg img { inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0.42; transform: scale(1.06); animation: slowIn 2.4s var(--ease-out) both; }
-  @keyframes slowIn { to { transform: scale(1); } }
+  .hero__bg img { inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0.42; transform: scale(1.06); }
   .hero__bg::after {
     content: "";
     position: absolute;
@@ -119,21 +122,6 @@
   /* ---- hero motion: load choreography, scroll drift, pointer tilt ---- */
   
   .hero__bg { will-change: transform; }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero .eyebrow, .hero .lede, .hero__actions { opacity: 0; }
-    .is-loaded .hero .eyebrow { animation: rise-in 700ms var(--ease-out) 120ms forwards; }
-    .is-loaded .hero .lede { animation: rise-in 800ms var(--ease-out) 820ms forwards; }
-    .is-loaded .hero__actions { animation: rise-in 800ms var(--ease-out) 960ms forwards; }
-    .is-loaded .hero__media { animation: media-in 1000ms var(--ease-out) 300ms forwards; }
-  }
-  @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  @keyframes media-in { from { opacity: 0; transform: scale(1.04) translateY(22px); } to { opacity: 1; transform: none; } }
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .hero__bg { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
-      @keyframes hero-drift { from { transform: scale(1.08) translateY(0); } to { transform: scale(1.08) translateY(-5vh); } }
-    }
-  }
   /* ---- hanging ring: follows the pointer on desktop, still on touch and reduced motion ---- */
   .hang { position: absolute; inset-block-start: 0; inset-inline-end: clamp(2rem, 8vw, 8.5rem); z-index: 2;
     display: grid; justify-items: center; transform-origin: 50% 0; will-change: transform; pointer-events: none; }
@@ -212,7 +200,7 @@
 
   <!-- HERO -->
   <section class="hero" data-spotlight>
-    <div class="hero__bg" aria-hidden="true">
+    <div class="hero__bg" aria-hidden="true" data-drift>
       <img src="/ansy-design-kit/assets/img/law-hero-1600.webp"
            srcset="/ansy-design-kit/assets/img/law-hero-480.webp 480w, /ansy-design-kit/assets/img/law-hero-800.webp 800w, /ansy-design-kit/assets/img/law-hero-1600.webp 1600w" sizes="100vw"
            width="1600" height="1067" alt="" fetchpriority="high">
@@ -447,6 +435,31 @@
     var el = document.querySelector('[data-hang]');
     if (!el || !window.SpringKit) return;
     SpringKit.Pointer(el.closest('.hero'), el, { prop: 'rotate', min: -7, max: 7, config: { tension: 120, friction: 18 } });
+  });
+</script>
+<script>
+  /* motion-init: hero choreography on the shared spring binding */
+  document.addEventListener('spring:ready', function () {
+    var K = window.SpringKit, hero = document.querySelector('.hero');
+    var rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+    document.querySelectorAll('.marquee__track').forEach(function (t) {
+      K.Marquee(t, { speed: 38, direction: rtl ? 'rtl' : 'ltr' });
+    });
+    if (hero) {
+      [[ '.eyebrow', 120 ], [ '.lede', 820 ], [ '.hero__actions', 960 ]].forEach(function (pair) {
+        var el = hero.querySelector(pair[0]);
+        if (el) K.Inview(el, { from: { y: 16, opacity: 0 }, to: { y: 0, opacity: 1 }, delayIn: pair[1], threshold: 0.05 });
+      });
+      var media = hero.querySelector('.hero__media');
+      if (media) K.Inview(media, { from: { y: 22, opacity: 0, scale: 1.04 }, to: { y: 0, opacity: 1, scale: 1 }, delayIn: 300, threshold: 0.05 });
+    }
+    var drift = document.querySelector('[data-drift]');
+    if (drift) {
+      var isBg = drift.classList.contains('hero__bg');
+      K.SpringTrigger(drift, isBg
+        ? { from: { y: 0, scale: 1.08 }, to: { y: -45, scale: 1.08 }, mode: 'scrub' }
+        : { from: { y: 0, scale: 1 }, to: { y: -56, scale: 0.94 }, mode: 'scrub' });
+    }
   });
 </script>
 <script src="../../assets/js/spring.js" defer></script>
