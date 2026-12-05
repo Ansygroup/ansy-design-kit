@@ -6,12 +6,16 @@ The point of the kit is that a client page stops looking like a theme. One type 
 
 ## Live templates
 
-| Template | Palette | Language |
-| --- | --- | --- |
-| [Dental clinic](templates/dental-clinic/index.html) | Clean clinical | English, LTR |
-| [Bakery](templates/bakery/index.html) | Warm editorial | English, LTR |
-| [Bakery — العربية](templates/bakery-ar/index.html) | Warm editorial | Arabic, RTL |
-| [Law firm](templates/law-firm/index.html) | Dark cinematic | English, LTR |
+Live on GitHub Pages:
+
+| Template | Palette | Language | Live URL |
+| --- | --- | --- | --- |
+| Dental clinic | Clean clinical | English, LTR | https://ansygroup.github.io/ansy-design-kit/templates/dental-clinic/ |
+| Bakery | Warm editorial | English, LTR | https://ansygroup.github.io/ansy-design-kit/templates/bakery/ |
+| Bakery — العربية | Warm editorial | Arabic, RTL | https://ansygroup.github.io/ansy-design-kit/templates/bakery-ar/ |
+| Law firm | Dark cinematic | English, LTR | https://ansygroup.github.io/ansy-design-kit/templates/law-firm/ |
+
+Kit index: https://ansygroup.github.io/ansy-design-kit/
 
 ## What is in the box
 
