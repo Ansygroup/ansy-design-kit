@@ -148,7 +148,27 @@
       @keyframes hero-drift { from { transform: translateY(0) scale(1); } to { transform: translateY(-7vh) scale(0.94); } }
     }
   }
+  /* text measure: ch caps so no line runs past ~68 characters at 1440 */
+  .measure { max-width: 54ch; }
+  .muted { max-width: 54ch; }
+  .small { max-width: 46ch; }
+  .tiny { max-width: 56ch; }
+  .bake__item p { max-width: 46ch; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Ember & Rye",
+  "url": "https://ansygroup.github.io/ansy-design-kit/templates/bakery/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Mill Lane",
+    "addressLocality": "Margate",
+    "addressCountry": "GB"
+  }
+}
+</script>
 </head>
 <body data-theme="warm">
 <div class="progress" data-progress aria-hidden="true"></div>
