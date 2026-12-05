@@ -38,7 +38,7 @@
   @media (min-width: 60rem) {
     .hero__grid { grid-template-columns: 1.05fr 0.95fr; align-items: center; }
   }
-  .hero h1 { font-weight: 400; font-size: clamp(2.6rem, 4.6vw, 4.2rem); }
+  .hero h1 { font-weight: 400; font-size: clamp(3.2rem, 7.6vw, 7.4rem); }
   .hero h1 em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-m); align-items: center; }
   .hero__media { position: relative; }
@@ -72,7 +72,7 @@
   @media (min-width: 48rem) {
     .promise + .promise { border-inline-start: 1px solid var(--line); padding-inline-start: var(--space-m); }
   }
-  .promise__n { font-family: var(--font-mono); font-size: var(--step--2); color: var(--accent); }
+  .promise__n { font-family: var(--font-mono); font-size: var(--step--2); color: var(--ink-2); }
 
   .treat { display: grid; gap: var(--space-m); }
   @media (min-width: 48rem) { .treat { grid-template-columns: repeat(3, 1fr); gap: var(--space-l); } }
@@ -86,7 +86,7 @@
   @media (min-width: 60rem) { .sticky-cols__head { position: sticky; inset-block-start: 7rem; } }
   .step { display: grid; grid-template-columns: auto 1fr; gap: var(--space-m); padding-block: var(--space-l); border-block-start: 1px solid var(--line); }
   .step:first-child { border-block-start: 0; padding-block-start: 0; }
-  .step__n { font-family: var(--font-mono); font-size: var(--step--1); color: var(--accent); padding-block-start: 0.35em; }
+  .step__n { font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-2); padding-block-start: 0.35em; }
   .step h3 { font-size: var(--step-2); margin-block-end: var(--space-2xs); }
 
   .team-row { display: grid; gap: var(--space-2xs); padding-block: var(--space-m); border-block-start: 1px solid var(--line); }
@@ -112,7 +112,7 @@
   details[open] summary::after { content: "–"; }
   details p { margin-block-start: var(--space-xs); color: var(--ink-2); max-width: var(--measure); }
 
-  .band { background: var(--accent); color: #f2fbf9; }
+  .band { background: var(--ink); color: #f2fbf9; }
   .band .eyebrow { color: rgba(242, 251, 249, 0.85); }
   .band .btn { --btn-bg: #f2fbf9; --btn-fg: #0b2b26; }
   .band .btn--ghost { --btn-bg: transparent; --btn-fg: #f2fbf9; border-color: rgba(242, 251, 249, 0.4); }
