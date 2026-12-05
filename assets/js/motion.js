@@ -115,6 +115,37 @@
     });
   }
 
+
+  /* ---------- 7. pointer-reactive media ---------- */
+  function initReactive() {
+    if (prefersReduced() || window.matchMedia("(hover: none)").matches) return;
+    document.querySelectorAll("[data-reactive]").forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        el.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.setProperty("--mx", 0);
+        el.style.setProperty("--my", 0);
+      });
+    });
+  }
+
+  /* ---------- 8. scroll-linked reading progress ---------- */
+  function initProgress() {
+    var bar = document.querySelector("[data-progress]");
+    if (!bar || prefersReduced()) return;
+    function update() {
+      var el = document.documentElement;
+      var max = el.scrollHeight - el.clientHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? el.scrollTop / max : 0).toFixed(4) + ")";
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     initPageEnter();
@@ -123,6 +154,8 @@
     initParallax();
     initMagnetic();
     initHeader();
+    initReactive();
+    initProgress();
   }
 
   if (document.readyState === "loading") {

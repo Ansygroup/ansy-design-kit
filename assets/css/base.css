@@ -302,3 +302,45 @@ html[dir="rtl"] .marquee__track { animation-name: marquee-rtl; }
   .header-actions .link { display: none; }
   .header-actions .btn { padding: 0.7rem 1rem; font-size: var(--step--2); white-space: nowrap; }
 }
+
+
+/* ---------- scroll-linked movement (native, zero JS) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-scroll] {
+      animation: scroll-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    @keyframes scroll-rise {
+      from { transform: translate3d(0, 3.5%, 0) scale(1.05); }
+      to { transform: translate3d(0, 0, 0) scale(1); }
+    }
+  }
+}
+
+/* ---------- pointer-reactive media ---------- */
+[data-reactive] { --mx: 0; --my: 0; }
+[data-reactive] img {
+  transform: translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 14px), 0) scale(1.06);
+  transition: transform 450ms var(--ease-out);
+}
+
+/* ---------- reading progress, scroll-linked ---------- */
+.progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 60;
+  pointer-events: none;
+}
+html[dir="rtl"] .progress { transform-origin: 100% 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reactive] img { transform: none !important; }
+  .progress { display: none; }
+}

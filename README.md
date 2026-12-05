@@ -14,6 +14,7 @@ Live on GitHub Pages:
 | Bakery | Warm editorial | English, LTR | https://ansygroup.github.io/ansy-design-kit/templates/bakery/ |
 | Bakery — العربية | Warm editorial | Arabic, RTL | https://ansygroup.github.io/ansy-design-kit/templates/bakery-ar/ |
 | Law firm | Dark cinematic | English, LTR | https://ansygroup.github.io/ansy-design-kit/templates/law-firm/ |
+| Dental clinic - React + Tailwind | Clean clinical | English, LTR | https://ansygroup.github.io/ansy-design-kit/react/dental/ |
 
 Kit index: https://ansygroup.github.io/ansy-design-kit/
 
@@ -41,6 +42,11 @@ CREDITS.md                photographers, photo pages and licence
    - `data-parallax="0.12"` for a slow drifting layer
    - `data-magnetic="8"` on a primary button
    - `data-header` on the sticky header
+   - `data-scroll` on a media block for scroll-linked movement (CSS `animation-timeline: view()`, no JS)
+   - `data-reactive` on a hero or gallery figure so the image shifts with the pointer
+   - `<div class="progress" data-progress>` once per page, the accent reading bar
+
+   Everything degrades: `prefers-reduced-motion` turns all of it off, and the scroll-linked layer sits behind `@supports (animation-timeline: view())`.
 5. Run the [unslop checklist](unslop-checklist.md) before you show it to anyone.
 
 ## Tokens, briefly
@@ -74,3 +80,15 @@ Every layout rule uses logical properties (`margin-inline`, `inset-inline-start`
 ## Editing the kit
 
 Change a token, and all four templates follow. If a template needs a value the tokens do not have, add it to `tokens.css` rather than hard-coding it in the page: that is the whole point of the kit.
+
+## React + Tailwind build
+
+The dental template is also built as React + Tailwind, from the same tokens and the same copy:
+
+- Live: https://ansygroup.github.io/ansy-design-kit/react/dental/
+- Source: `apps/dental-react` (Vite, React, Tailwind v4). `src/index.css` imports `assets/css/tokens.css` and maps it into the Tailwind theme with `@theme inline`, so a token change moves both builds.
+- Build: `cd apps/dental-react && npm install && npx vite build`, which writes the static export to `react/dental/`.
+
+Motion is the same set of behaviours as components: `Reveal`, `MaskReveal`, `Magnetic`, `Parallax`, `Reactive` (pointer-reactive media) and `Progress` (scroll-linked reading bar) in `src/components/motion.jsx`.
+
+React adds about 64 kB gzipped of runtime over the static build. It stays inside the 300 kB page budget once the WebP photography at displayed size is counted, but it is the heavier of the two. The static HTML stays the delivery format for client pages; React is the reference port for teams that want components.
