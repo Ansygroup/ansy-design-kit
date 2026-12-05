@@ -146,6 +146,37 @@
     update();
   }
 
+  /* ---------- 9. pointer tilt ---------- */
+  function initTilt() {
+    if (prefersReduced() || window.matchMedia("(hover: none)").matches) return;
+    document.querySelectorAll("[data-tilt]").forEach(function (el) {
+      var max = 6;
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--ry", (x * max * 2).toFixed(2) + "deg");
+        el.style.setProperty("--rx", (-y * max * 2).toFixed(2) + "deg");
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  /* ---------- 10. spotlight that follows the cursor ---------- */
+  function initSpotlight() {
+    if (prefersReduced() || window.matchMedia("(hover: none)").matches) return;
+    document.querySelectorAll("[data-spotlight]").forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--sx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+        el.style.setProperty("--sy", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+      });
+    });
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     initPageEnter();
@@ -156,6 +187,8 @@
     initHeader();
     initReactive();
     initProgress();
+    initTilt();
+    initSpotlight();
   }
 
   if (document.readyState === "loading") {

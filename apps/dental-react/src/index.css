@@ -117,3 +117,19 @@
   [data-reactive] img { transform: none !important; }
   .progress { display: none; }
 }
+
+/* pointer layer, same behaviour as the static kit */
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 420ms var(--ease-out);
+}
+[data-tilt]:hover { transition-duration: 140ms; }
+[data-spotlight] { position: relative; isolation: isolate; }
+[data-spotlight]::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(26rem 26rem at var(--sx, 50%) var(--sy, 40%), color-mix(in oklab, var(--accent) 16%, transparent), transparent 72%);
+  opacity: 0; transition: opacity 500ms var(--ease-out);
+}
+[data-spotlight]:hover::before { opacity: 1; }
+@media (hover: none) { [data-tilt] { transform: none; } [data-spotlight]::before { display: none; } }
+@media (prefers-reduced-motion: reduce) { [data-tilt] { transform: none !important; } [data-spotlight]::before { opacity: 0 !important; } }

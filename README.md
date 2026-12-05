@@ -46,6 +46,9 @@ CREDITS.md                photographers, photo pages and licence
    - `data-scroll` on a media block for scroll-linked movement (CSS `animation-timeline: view()`, no JS)
    - `data-reactive` on a hero or gallery figure so the image shifts with the pointer
    - `<div class="progress" data-progress>` once per page, the accent reading bar
+   - `data-tilt` on a card so it leans toward the cursor
+   - `data-spotlight` on a section for a warm pool of light that follows the pointer
+   - `data-wipe` on an image for a clip-path wipe driven by scroll
 
    Everything degrades: `prefers-reduced-motion` turns all of it off, and the scroll-linked layer sits behind `@supports (animation-timeline: view())`.
 5. Run the [unslop checklist](unslop-checklist.md) before you show it to anyone.

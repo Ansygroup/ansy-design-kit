@@ -1,4 +1,4 @@
-import { Reveal, MaskReveal, Magnetic, Parallax, Reactive, Progress, useScrolled } from "./components/motion.jsx";
+import { Reveal, MaskReveal, Magnetic, Parallax, Reactive, Progress, useScrolled, usePointerLayer } from "./components/motion.jsx";
 
 const img = (slug, w) => `/ansy-design-kit/assets/img/${slug}-${w}.webp`;
 const set = (slug, widths) => widths.map((w) => `${img(slug, w)} ${w}w`).join(", ");
@@ -52,6 +52,7 @@ function Arrow() {
 
 export default function App() {
   const scrolled = useScrolled();
+  usePointerLayer();
 
   return (
     <>
@@ -90,7 +91,7 @@ export default function App() {
 
       <main id="main">
         {/* hero */}
-        <section className="pt-[clamp(2.5rem,5vw,4.5rem)] pb-[var(--section-y)]">
+        <section data-spotlight className="pt-[clamp(2.5rem,5vw,4.5rem)] pb-[var(--section-y)]">
           <div className="wrap grid items-center gap-[clamp(2rem,4vw,4rem)] lg:grid-cols-[1.05fr_0.95fr]">
             <div className="flex flex-col gap-10">
               <p className="eyebrow">Northgate, Leeds · since 2011</p>
@@ -160,10 +161,12 @@ export default function App() {
 
             <div className="grid gap-10 md:grid-cols-3">
               {treatments.map((item, i) => (
-                <Reveal key={item.title} i={i} className="flex flex-col gap-3 border-t border-linestrong pt-6">
-                  <span className="font-mono text-[var(--step--1)] text-ink2">{item.price}</span>
-                  <h3 className="text-[var(--step-2)]">{item.title}</h3>
-                  <p className="text-ink2">{item.body}</p>
+                <Reveal key={item.title} i={i} className="border-t border-linestrong pt-6">
+                  <div data-tilt className="flex flex-col gap-3">
+                    <span className="font-mono text-[var(--step--1)] text-ink2">{item.price}</span>
+                    <h3 className="text-[var(--step-2)]">{item.title}</h3>
+                    <p className="text-ink2">{item.body}</p>
+                  </div>
                 </Reveal>
               ))}
             </div>

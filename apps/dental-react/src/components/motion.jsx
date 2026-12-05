@@ -174,3 +174,41 @@ export function Progress() {
   }, []);
   return <div ref={ref} className="progress" aria-hidden="true" />;
 }
+
+/* pointer layer: tilt on cards, spotlight on sections. Runs once after mount. */
+export function usePointerLayer() {
+  useEffect(() => {
+    if (reduced() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const cleanups = [];
+    document.querySelectorAll("[data-tilt]").forEach((el) => {
+      const max = 6;
+      const move = (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--ry", (x * max * 2).toFixed(2) + "deg");
+        el.style.setProperty("--rx", (-y * max * 2).toFixed(2) + "deg");
+      };
+      const reset = () => {
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      };
+      el.addEventListener("pointermove", move);
+      el.addEventListener("pointerleave", reset);
+      cleanups.push(() => {
+        el.removeEventListener("pointermove", move);
+        el.removeEventListener("pointerleave", reset);
+      });
+    });
+    document.querySelectorAll("[data-spotlight]").forEach((el) => {
+      const move = (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--sx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+        el.style.setProperty("--sy", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+      };
+      el.addEventListener("pointermove", move);
+      cleanups.push(() => el.removeEventListener("pointermove", move));
+    });
+    return () => cleanups.forEach((fn) => fn());
+  }, []);
+}

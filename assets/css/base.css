@@ -344,3 +344,55 @@ html[dir="rtl"] .progress { transform-origin: 100% 50%; }
   [data-reactive] img { transform: none !important; }
   .progress { display: none; }
 }
+
+/* ---- pointer layer: tilt, spotlight, wipe ---------------------------------
+   Techniques, not code, from the open-source references the client sent.
+   All of it is written here from scratch, so nothing is copied and no
+   attribution is owed. Hover effects only run on devices that have a pointer,
+   and prefers-reduced-motion turns the whole layer off. */
+
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 420ms var(--ease-out);
+}
+[data-tilt]:hover { transition-duration: 140ms; }
+
+[data-spotlight] { position: relative; isolation: isolate; }
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    26rem 26rem at var(--sx, 50%) var(--sy, 40%),
+    color-mix(in oklab, var(--accent) 16%, transparent),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out);
+}
+[data-spotlight]:hover::before { opacity: 1; }
+
+@supports (animation-timeline: view()) {
+  [data-wipe] {
+    animation: wipe-in linear both;
+    animation-timeline: view();
+    animation-range: entry 4% cover 30%;
+  }
+  @keyframes wipe-in {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+}
+
+@media (hover: none) {
+  [data-tilt] { transform: none; }
+  [data-spotlight]::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tilt] { transform: none !important; }
+  [data-spotlight]::before { opacity: 0 !important; }
+  [data-wipe] { animation: none !important; clip-path: none !important; }
+}
