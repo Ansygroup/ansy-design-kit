@@ -47,3 +47,12 @@ The vault's default for plain HTML is the `motion` library. We do not use it.
 `python3 scripts/verify.py` covers the mechanical rules. Runtime checks that a
 script cannot make (tap targets, type ratio, motion itself) are measured in a
 browser at 390 and 1440 and recorded in the task report.
+
+## Known by design — do not "fix" these
+
+Two things in the templates look like edge bugs in a screenshot and are not. Checked on 5 December 2026 across all four templates at 390 and 1440.
+
+- **The marquee strip runs past both edges.** The track is a continuous band inside `.marquee`, which clips it (`overflow: hidden`). At 390 the track is 973px wide in a 390px frame, at 1440 it is 1089px in a 1440px frame. It is meant to bleed: the strip has no start or end, and the shared ticker moves it. Removing the bleed would put a visible gap at the ends.
+- **The law-firm hero photo bleeds past the sides.** `.hero__bg` is scaled 1.08 and the scroll drift moves it, so it extends 16px past each edge at 390 and 28px at 1440. The hero clips it, so nothing shows outside the section. The bleed is the room the drift needs; without it the photo edge would slide into frame.
+
+Everything else on those pages stays inside the viewport: horizontal overflow (scrollWidth minus clientWidth) is 0 on all four templates at both widths, and no fixed or floating control sits near a corner.
