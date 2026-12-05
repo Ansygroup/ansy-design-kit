@@ -19,13 +19,21 @@
 
   .hero { position: relative; min-block-size: min(84svh, 46rem); display: grid; align-items: end; overflow: hidden; }
   .hero__bg { position: absolute; inset: 0; z-index: 0; }
-  .hero__bg img { inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0.5; transform: scale(1.06); animation: slowIn 2.4s var(--ease-out) both; }
+  .hero__bg img { inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0.42; transform: scale(1.06); animation: slowIn 2.4s var(--ease-out) both; }
   @keyframes slowIn { to { transform: scale(1); } }
   .hero__bg::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, var(--paper) 4%, color-mix(in oklab, var(--paper) 62%, transparent) 46%, color-mix(in oklab, var(--paper) 30%, transparent) 100%);
+    background:
+      linear-gradient(to right, var(--paper) 0%, color-mix(in oklab, var(--paper) 90%, transparent) 30%, color-mix(in oklab, var(--paper) 34%, transparent) 64%, transparent 100%),
+      linear-gradient(to top, var(--paper) 2%, color-mix(in oklab, var(--paper) 62%, transparent) 44%, color-mix(in oklab, var(--paper) 14%, transparent) 100%);
+  }
+  @media (max-width: 47.99rem) {
+    .hero__bg::after {
+      background:
+        linear-gradient(to top, var(--paper) 4%, color-mix(in oklab, var(--paper) 84%, transparent) 42%, color-mix(in oklab, var(--paper) 68%, transparent) 100%);
+    }
   }
   .hero__inner { position: relative; z-index: 1; padding-block: clamp(4rem, 12vh, 9rem) var(--section-y); }
   .hero h1 { font-size: clamp(2.9rem, 7.6vw, 6.5rem); max-width: 20ch; }
