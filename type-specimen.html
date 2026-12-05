@@ -32,6 +32,11 @@
   [dir="rtl"].pair h2 { letter-spacing: 0; line-height: 1.3; }
   [dir="rtl"].pair p { line-height: 1.9; }
   .names { font: 500 0.78rem/1.6 ui-monospace, monospace; color: #6d675c; }
+
+  @media (max-width: 760px) {
+    section { grid-template-columns: 1fr; gap: 1.6rem; padding: 3rem 7vw; }
+    .pair[dir="rtl"] { justify-self: stretch; text-align: right; }
+  }
 </style>
 </head>
 <body>
