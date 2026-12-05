@@ -33,7 +33,6 @@ button,a{font:inherit;color:inherit;background:none;border:0;text-decoration:non
 
 /* ---------- rem-based adaptive grid ---------- */
 html{font-size:16px;background:#08080a}
-@media (max-width:1920px){ html{font-size:0.833333vw} }
 @media (max-width:1440px){ html{font-size:1.111111vw} }
 @media (max-width:1024px){ html{font-size:1.5625vw} }
 @media (max-width:640px){ html{font-size:4.444444vw} :root{--gutter:16px} }
@@ -166,6 +165,7 @@ html:not(.js) .preloader{display:none}
 @media (min-width:640px){ .hero__portrait{width:48vw} }
 @media (min-width:1024px){ .hero__portrait{width:36vw} }
 .hero__portrait .liquid{position:absolute;inset:0;height:100%;pointer-events:auto}
+.hero__portrait .liquid__media{object-fit:contain;object-position:center bottom}
 
 .hero__fade{
   position:absolute;inset-inline:0;bottom:0;z-index:20;height:26vh;
@@ -177,7 +177,7 @@ html:not(.js) .preloader{display:none}
   font-family:var(--font-display);text-transform:uppercase;line-height:0.78;
   letter-spacing:-0.01em;color:var(--accent);font-size:var(--mega);
 }
-@media (min-width:640px){ .hero__name{font-size:var(--hero)} }
+@media (min-width:640px){ .hero__name{font-size:min(var(--hero), 30vw)} }
 .hero__name .line{white-space:nowrap;display:block;overflow:hidden}
 .hero__name .line > span{display:flex;overflow:hidden;transform:none;opacity:1;transition:none}
 .hero__name .letter{
@@ -480,8 +480,8 @@ html:not(.js) .preloader{display:none}
     <div class="hero__fade"></div>
 
     <h1 class="hero__name">
-      <span class="line"><span class="hero__letters" data-word="Marcus"></span></span>
-      <span class="line"><span class="hero__letters" data-word="Vane"></span></span>
+      <span class="line"><span class="hero__letters">Marcus</span></span>
+      <span class="line"><span class="hero__letters">Vane</span></span>
     </h1>
 
     <div class="hero__cue">Scroll to enter</div>
