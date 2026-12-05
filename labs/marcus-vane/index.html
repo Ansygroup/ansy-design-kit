@@ -56,13 +56,17 @@ main{position:relative;width:100%;overflow-x:hidden}
 
 /* line / word reveal primitives */
 .line{display:block;overflow:hidden}
-.line > span{display:block;transform:translateY(110%);opacity:0;transition:transform 900ms var(--ease-expo),opacity 900ms var(--ease-expo)}
+html.js .line > span{display:block;transform:translateY(110%);opacity:0;transition:transform 900ms var(--ease-expo),opacity 900ms var(--ease-expo)}
 .in-view .line > span{transform:translateY(0);opacity:1}
 
-.reveal{opacity:0;transform:translateY(16px);transition:opacity 520ms var(--ease-expo),transform 520ms var(--ease-expo)}
+html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity 520ms var(--ease-expo),transform 520ms var(--ease-expo)}
 .reveal.in-view{opacity:1;transform:none}
 .reveal--deep{transform:translateY(60px);transition-duration:620ms}
 .reveal--line{transform:translateY(40px)}
+
+/* if the reveal script never runs, nothing stays hidden */
+html.reveal-all .line > span,html.reveal-all .reveal,html.reveal-all .hero__cue,html.reveal-all .hero__name .letter,html.reveal-all .voices__word,html.reveal-all .voices__portrait .liquid{transform:none!important;opacity:1!important}
+html:not(.js) .preloader{display:none}
 
 /* ---------- 1. preloader ---------- */
 .preloader{
@@ -416,6 +420,7 @@ main{position:relative;width:100%;overflow-x:hidden}
   }
 }
 </style>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('reveal-all')},2000);</script>
 </head>
 <body>
 
@@ -467,11 +472,9 @@ main{position:relative;width:100%;overflow-x:hidden}
     </div>
 
     <div class="hero__portrait">
-      <figure class="liquid liquid--bare" role="img" aria-label="Marcus Vane portrait">
-        <video class="liquid__media" autoplay muted loop playsinline preload="auto"
-          poster="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/hero/portrait.webp"
-          src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/hero/hero.mp4"></video>
-      </figure>
+      <figure class="liquid liquid--bare" role="img" aria-label="Marcus Vane, cut out and standing on the page background">
+          <img class="liquid__media" src="portrait-cut.webp" width="957" height="1600" alt="Marcus Vane">
+        </figure>
     </div>
 
     <div class="hero__fade"></div>
