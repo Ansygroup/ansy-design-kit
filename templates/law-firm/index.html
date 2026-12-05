@@ -133,7 +133,42 @@
       @keyframes hero-drift { from { transform: scale(1.08) translateY(0); } to { transform: scale(1.08) translateY(-5vh); } }
     }
   }
+  /* text measure: ch caps so no line runs past ~68 characters at 1440 */
+  .measure { max-width: 54ch; }
+  .muted { max-width: 54ch; }
+  .small { max-width: 46ch; }
+  .tiny { max-width: 56ch; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "name": "Halloran & Pike",
+  "url": "https://ansygroup.github.io/ansy-design-kit/templates/law-firm/",
+  "telephone": "+441612407788",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "One St Peter's Square",
+    "addressLocality": "Manchester",
+    "postalCode": "M2 3AE",
+    "addressCountry": "GB"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "08:30",
+      "closes": "18:00"
+    }
+  ]
+}
+</script>
 </head>
 <body data-theme="cinematic">
 <div class="progress" data-progress aria-hidden="true"></div>
