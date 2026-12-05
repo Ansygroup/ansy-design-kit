@@ -130,6 +130,24 @@
   .footer-grid { display: grid; gap: var(--space-l); }
   @media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.2fr 0.8fr 0.8fr; } }
   .footer-grid h2 { font-size: var(--step--1); font-family: var(--font-text); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-3); margin-block-end: var(--space-xs); }
+  /* ---- hero motion: load choreography, scroll drift, pointer tilt ---- */
+  .hero__tilt { perspective: 1000px; }
+  .hero__drift { will-change: transform; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .eyebrow, .hero .lede, .hero__actions { opacity: 0; }
+    .is-loaded .hero .eyebrow { animation: rise-in 700ms var(--ease-out) 120ms forwards; }
+    .is-loaded .hero .lede { animation: rise-in 800ms var(--ease-out) 820ms forwards; }
+    .is-loaded .hero__actions { animation: rise-in 800ms var(--ease-out) 960ms forwards; }
+    .is-loaded .hero__media { animation: media-in 1000ms var(--ease-out) 300ms forwards; }
+  }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes media-in { from { opacity: 0; transform: scale(1.04) translateY(22px); } to { opacity: 1; transform: none; } }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__drift { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
+      @keyframes hero-drift { from { transform: translateY(0) scale(1); } to { transform: translateY(-7vh) scale(0.94); } }
+    }
+  }
 </style>
 </head>
 <body data-theme="clinical">
@@ -177,12 +195,16 @@
       </div>
 
       <div class="hero__media" data-reveal="scale" data-reactive>
+        <div class="hero__drift">
+        <div class="hero__tilt" data-tilt>
         <figure class="figure" style="margin:0">
           <img src="/ansy-design-kit/assets/img/dental-hero-1200.webp"
                srcset="/ansy-design-kit/assets/img/dental-hero-480.webp 480w, /ansy-design-kit/assets/img/dental-hero-800.webp 800w, /ansy-design-kit/assets/img/dental-hero-1200.webp 1200w"
                sizes="(min-width: 60rem) 44vw, 92vw" width="1200" height="1500"
                alt="A treatment room at Northgate Dental Studio with a chair beside a tall window" fetchpriority="high">
         </figure>
+        </div>
+        </div>
         <div class="slot">
           <span>Next available</span>
           <strong>Thursday, 9:40am</strong>
