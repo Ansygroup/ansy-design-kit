@@ -67,6 +67,12 @@ export default function App() {
       >
         <div className="wrap flex items-center justify-between gap-6 py-3 md:py-4">
           <a href="#" className="whitespace-nowrap font-head text-[var(--step-0)] no-underline md:text-[var(--step-1)]">
+            <svg className="me-2 inline-block h-[1.15em] w-[1.15em] flex-none align-[-0.12em]" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="
+    M44 216 V148
+    A84 84 0 0 1 212 148
+    V216 H184 V148
+    A56 56 0 0 0 72 148
+    V216 Z" /><path fill="currentColor" d="M104 18 H152 L143 48 H113 Z" /></svg>
             Northgate{" "}
             <span className="hidden font-body text-[var(--step--2)] uppercase tracking-[0.14em] text-ink3 sm:inline">
               Dental Studio

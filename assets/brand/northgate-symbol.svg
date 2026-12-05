@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Northgate Dental Studio symbol">
+  <title>Northgate Dental Studio</title>
+  <path fill="#000" fill-rule="evenodd" d="
+    M44 216 V148
+    A84 84 0 0 1 212 148
+    V216 H184 V148
+    A56 56 0 0 0 72 148
+    V216 Z" />
+  <path fill="#000" d="M104 18 H152 L143 48 H113 Z" />
+</svg>

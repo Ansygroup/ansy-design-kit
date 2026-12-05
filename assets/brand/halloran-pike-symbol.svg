@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Halloran and Pike symbol">
+  <title>Halloran &amp; Pike</title>
+  <path fill="#000" fill-rule="evenodd" d="
+    M48 56 H76 V118 H124 V56 H152 V200 H124 V146 H76 V200 H48 Z" />
+  <path fill="#000" fill-rule="evenodd" d="
+    M152 56 H186 A44 44 0 0 1 186 144 H152 Z
+    M152 84 V116 H186 A16 16 0 0 0 186 84 Z" />
+</svg>
