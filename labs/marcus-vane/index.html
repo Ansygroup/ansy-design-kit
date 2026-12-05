@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcus Vane — Founder · Investor · Operator</title>
+<meta name="description" content="Marcus Vane. Founder, investor, operator. I start companies that shouldn't be possible — then make them inevitable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- reset ---------- */
+*{margin:0;padding:0;box-sizing:border-box}
+img,video{display:block;max-width:100%}
+ul,ol{list-style:none}
+button,a{font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer}
+::selection{background:#ff3b1d;color:#08080a}
+
+/* ---------- tokens ---------- */
+:root{
+  --background:#08080a; --foreground:#f3f1ea; --surface:#111114; --surface-2:#17171b;
+  --muted:#807f78; --line:rgba(243,241,234,0.1); --line-strong:rgba(243,241,234,0.22);
+  --accent:#ff3b1d; --accent-2:#ff6a3d;
+  --gutter:2.5rem; --section:9rem;
+  --font-display:"Anton",sans-serif; --font-sans:"Onest",sans-serif;
+  --hero:28rem; --mega:13rem; --display:7.5rem; --h1:5rem; --h2:3.25rem; --h3:1.75rem;
+  --lead:1.375rem; --body:1.0625rem; --eyebrow:0.8125rem;
+  --ease-expo:cubic-bezier(0.16,1,0.3,1);
+  --ease-quart:cubic-bezier(0.165,0.84,0.44,1);
+  --ease-wipe:cubic-bezier(0.22,1,0.36,1);
+  --ease-out:cubic-bezier(0.22,1,0.36,1);
+}
+
+/* ---------- rem-based adaptive grid ---------- */
+html{font-size:16px;background:#08080a}
+@media (max-width:1920px){ html{font-size:0.833333vw} }
+@media (max-width:1440px){ html{font-size:1.111111vw} }
+@media (max-width:1024px){ html{font-size:1.5625vw} }
+@media (max-width:640px){ html{font-size:4.444444vw} :root{--gutter:16px} }
+
+body{
+  background:#08080a; color:#f3f1ea; font-family:var(--font-sans);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden;
+}
+main{position:relative;width:100%;overflow-x:hidden}
+
+/* ---------- shared bits ---------- */
+.eyebrow{
+  display:flex;align-items:center;gap:0.75rem;
+  font-size:var(--eyebrow);line-height:1.2;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.22em;color:var(--muted);
+}
+.eyebrow::before{
+  content:"";display:block;width:0.5rem;height:0.5rem;border-radius:9999px;background:var(--accent);flex:none;
+}
+
+/* line / word reveal primitives */
+.line{display:block;overflow:hidden}
+.line > span{display:block;transform:translateY(110%);opacity:0;transition:transform 900ms var(--ease-expo),opacity 900ms var(--ease-expo)}
+.in-view .line > span{transform:translateY(0);opacity:1}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity 520ms var(--ease-expo),transform 520ms var(--ease-expo)}
+.reveal.in-view{opacity:1;transform:none}
+.reveal--deep{transform:translateY(60px);transition-duration:620ms}
+.reveal--line{transform:translateY(40px)}
+
+/* ---------- 1. preloader ---------- */
+.preloader{
+  position:fixed;inset:0;z-index:100;display:flex;padding:var(--gutter);
+  flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0.75rem;
+  background:var(--background);transition:transform 650ms var(--ease-wipe);
+}
+.preloader__bg{position:absolute;inset:0;z-index:-10;background:var(--background)}
+.preloader__brand{
+  font-family:var(--font-display);font-size:var(--h3);text-transform:uppercase;
+  line-height:1;letter-spacing:-0.01em;color:var(--foreground);
+  transition:opacity 300ms ease-out;
+}
+.preloader__count{
+  font-family:var(--font-display);font-size:var(--display);line-height:1;
+  font-variant-numeric:tabular-nums;color:var(--foreground);transition:opacity 300ms ease-out;
+}
+.preloader__count b{color:var(--accent);font-weight:400}
+.preloader.is-fading .preloader__brand,
+.preloader.is-fading .preloader__count{opacity:0}
+.preloader.is-wiped{transform:translateY(-100%);pointer-events:none}
+@media (min-width:640px){
+  .preloader{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:1rem}
+}
+
+/* ---------- 2. nav ---------- */
+.site-header{position:fixed;inset-inline:0;top:0;z-index:50;pointer-events:none}
+.nav{
+  pointer-events:auto;display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem var(--gutter);
+}
+.nav__logo{display:flex;align-items:center;gap:0.75rem}
+.nav__badge{
+  display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:9999px;
+  border:1px solid var(--line-strong);font-weight:600;letter-spacing:-0.01em;font-size:0.875rem;
+}
+.nav__name{
+  display:none;font-size:var(--eyebrow);font-weight:500;text-transform:uppercase;
+  letter-spacing:0.22em;color:var(--muted);
+}
+@media (min-width:640px){ .nav__name{display:block} }
+.nav__links{display:none;gap:2.5rem}
+@media (min-width:768px){ .nav__links{display:flex} }
+.nav__link{
+  position:relative;font-size:var(--eyebrow);font-weight:500;text-transform:uppercase;
+  letter-spacing:0.18em;color:var(--muted);transition:color 220ms ease-out;
+}
+.nav__link::after{
+  content:"";position:absolute;bottom:-0.25rem;left:0;height:1px;width:0;
+  background:var(--accent);transition:width 340ms var(--ease-out);
+}
+.nav__link:hover{color:var(--foreground)}
+.nav__link:hover::after{width:100%}
+.nav__burger{display:grid;place-items:center;width:2.5rem;height:2.5rem;gap:0.375rem}
+@media (min-width:768px){ .nav__burger{display:none} }
+.nav__burger i{display:block;height:0.125rem;width:1.5rem;background:var(--foreground);transition:transform 340ms var(--ease-out),opacity 220ms ease-out}
+.nav__burger.is-open i:nth-child(1){transform:translateY(0.5rem) rotate(45deg)}
+.nav__burger.is-open i:nth-child(2){opacity:0}
+.nav__burger.is-open i:nth-child(3){transform:translateY(-0.5rem) rotate(-45deg)}
+.menu{
+  position:fixed;inset:0;z-index:50;background:var(--background);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-inline:var(--gutter);opacity:0;pointer-events:none;
+  transition:opacity 450ms ease-out;
+}
+.menu.is-open{opacity:1;pointer-events:auto}
+@media (min-width:768px){ .menu{display:none} }
+.menu__link{
+  display:block;font-family:var(--font-display);font-size:var(--h2);text-transform:uppercase;
+  line-height:1;letter-spacing:-0.01em;padding:0.5rem 0;color:var(--foreground);
+  opacity:0;transform:translateY(48px);
+  transition:opacity 420ms ease-out,transform 420ms ease-out;
+}
+.menu.is-open .menu__link{opacity:1;transform:none}
+
+/* ---------- 3. hero ---------- */
+.hero{position:relative;display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
+.hero__top{
+  position:relative;z-index:30;display:flex;flex-direction:column;gap:2rem;
+  padding:7rem var(--gutter) 0;
+}
+@media (min-width:640px){
+  .hero__top{flex-direction:row;align-items:flex-start;justify-content:space-between;padding-top:8rem}
+}
+.hero__roles{
+  font-family:var(--font-display);text-transform:uppercase;line-height:1.05;
+  letter-spacing:-0.01em;color:var(--foreground);font-size:var(--h3);
+}
+@media (min-width:640px){ .hero__roles{font-size:var(--h2)} }
+.hero__desc{max-width:26rem;font-size:var(--body);color:var(--muted)}
+@media (min-width:640px){ .hero__desc{text-align:right} }
+
+.hero__portrait{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  height:86vh;width:80vw;z-index:20;pointer-events:none;
+}
+@media (min-width:640px){ .hero__portrait{width:48vw} }
+@media (min-width:1024px){ .hero__portrait{width:36vw} }
+.hero__portrait .liquid{position:absolute;inset:0;height:100%;pointer-events:auto}
+
+.hero__fade{
+  position:absolute;inset-inline:0;bottom:0;z-index:20;height:26vh;
+  background:linear-gradient(to bottom,transparent,#08080a);pointer-events:none;
+}
+.hero__name{
+  position:absolute;inset-inline:0;bottom:0;z-index:10;transform:translateY(6%);
+  display:flex;flex-direction:column;align-items:center;
+  font-family:var(--font-display);text-transform:uppercase;line-height:0.78;
+  letter-spacing:-0.01em;color:var(--accent);font-size:var(--mega);
+}
+@media (min-width:640px){ .hero__name{font-size:var(--hero)} }
+.hero__name .line{white-space:nowrap;display:block;overflow:hidden}
+.hero__name .line > span{display:flex;overflow:hidden;transform:none;opacity:1;transition:none}
+.hero__name .letter{
+  display:inline-block;transform:translateY(100%);opacity:0;
+  transition:transform 900ms var(--ease-expo),opacity 900ms var(--ease-expo);
+}
+.hero__name .letter.in{transform:translateY(0);opacity:1}
+.hero__cue{
+  position:absolute;bottom:2rem;left:var(--gutter);z-index:30;
+  display:flex;align-items:center;gap:0.75rem;font-size:var(--eyebrow);
+  text-transform:uppercase;letter-spacing:0.22em;color:var(--muted);
+  opacity:0;transition:opacity 520ms var(--ease-expo);
+}
+.hero__cue.in{opacity:1}
+.hero__cue::before{content:"";display:block;width:1px;height:2.5rem;background:var(--accent)}
+
+/* mobile only: the supplied hero asset is a rectangular frame, not a cutout,
+   so the description would sit on the person. Give it a real scrim to read against. */
+@media (max-width:639px){
+  .hero__desc{
+    color:#d6d2c8;
+    background:rgba(8,8,10,0.82);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    padding:0.875rem 1rem;
+    border-radius:2px;
+    max-width:22rem;
+  }
+}
+
+/* ---------- 4. marquee ---------- */
+.marquee{
+  overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding-top:2rem;padding-bottom:2rem;
+}
+.marquee__track{display:flex;width:max-content;flex-wrap:nowrap;animation:marquee 22s linear infinite}
+.marquee__word{
+  display:flex;align-items:center;font-family:var(--font-display);font-size:var(--h2);
+  text-transform:uppercase;letter-spacing:-0.01em;white-space:nowrap;
+}
+.marquee__word::after{
+  content:"";display:block;width:0.625rem;height:0.625rem;border-radius:9999px;
+  background:var(--accent);margin-inline:2rem;
+}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- 5. story ---------- */
+.story{padding:var(--section) var(--gutter)}
+.story__grid{display:grid;grid-template-columns:1fr;gap:3rem}
+@media (min-width:1024px){ .story__grid{grid-template-columns:repeat(12,1fr);gap:var(--gutter)} }
+.story__left{grid-column:span 1}
+.story__right{grid-column:span 1}
+@media (min-width:1024px){ .story__left{grid-column:span 6} .story__right{grid-column:span 6;padding-top:0.5rem} }
+.story__heading{
+  margin-top:1.5rem;max-width:16ch;font-family:var(--font-display);text-transform:uppercase;
+  line-height:0.95;letter-spacing:-0.01em;font-size:var(--h2);
+}
+@media (min-width:640px){ .story__heading{font-size:var(--h1)} }
+.story__body{margin-top:2rem;max-width:46ch;font-size:var(--lead);color:var(--muted)}
+.principles li{
+  display:grid;grid-template-columns:auto 1fr;column-gap:1.5rem;
+  border-top:1px solid var(--line);padding:2rem 0;
+}
+.principles li:last-child{border-bottom:1px solid var(--line)}
+.principles__n{
+  font-family:var(--font-sans);font-size:var(--h3);font-weight:600;
+  font-variant-numeric:tabular-nums;color:var(--accent);
+}
+.principles h3{font-family:var(--font-sans);font-size:var(--h3);font-weight:600;letter-spacing:-0.01em}
+.principles p{margin-top:0.75rem;max-width:44ch;font-size:var(--body);color:var(--muted)}
+
+/* ---------- 6. ventures ---------- */
+.ventures{padding:var(--section) var(--gutter)}
+.section-head{display:flex;flex-direction:column;gap:2rem}
+@media (min-width:640px){ .section-head{flex-direction:row;align-items:flex-end;justify-content:space-between} }
+.section-head__label{font-size:var(--eyebrow);text-transform:uppercase;letter-spacing:0.22em;color:var(--muted)}
+.heading-xl{
+  margin-top:1.5rem;max-width:14ch;font-family:var(--font-display);text-transform:uppercase;
+  line-height:0.95;letter-spacing:-0.01em;font-size:var(--h2);
+}
+@media (min-width:640px){ .heading-xl{font-size:var(--h1)} }
+.ventures__list{margin-top:4rem;display:grid;grid-template-columns:1fr;column-gap:var(--gutter);row-gap:4rem}
+@media (min-width:768px){
+  .ventures__list{grid-template-columns:1fr 1fr}
+  .ventures__list > li:nth-child(even){margin-top:6rem;transition-delay:120ms}
+}
+.venture__media .liquid{aspect-ratio:16/11;width:100%;border-radius:0.125rem}
+.venture__row{
+  margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1.25rem;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;
+}
+.venture__name{
+  font-family:var(--font-sans);font-size:var(--h3);font-weight:600;letter-spacing:-0.01em;
+  color:var(--foreground);transition:color 340ms var(--ease-out);
+}
+.venture:hover .venture__name{color:var(--accent)}
+.venture__blurb{margin-top:0.5rem;max-width:42ch;font-size:var(--body);color:var(--muted)}
+.venture__meta{flex:none;text-align:right}
+.venture__year{font-size:var(--eyebrow);text-transform:uppercase;letter-spacing:0.18em;color:var(--muted)}
+.venture__outcome{
+  margin-top:0.5rem;font-size:var(--eyebrow);font-weight:500;text-transform:uppercase;
+  letter-spacing:0.18em;color:var(--accent);
+}
+.venture__cat{margin-top:0.75rem;font-size:var(--eyebrow);text-transform:uppercase;letter-spacing:0.22em;color:var(--muted)}
+
+/* ---------- 7. impact ---------- */
+.impact{padding:var(--section) var(--gutter)}
+.impact__heading{
+  margin-top:1.5rem;font-family:var(--font-display);text-transform:uppercase;
+  line-height:1;letter-spacing:-0.01em;font-size:var(--h2);
+}
+.stats{margin-top:4rem;display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+@media (min-width:640px){ .stats{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1024px){ .stats{grid-template-columns:repeat(4,1fr)} }
+.stats__cell{
+  display:flex;flex-direction:column;gap:1rem;border-bottom:1px solid var(--line);padding:2.5rem 0;
+}
+@media (min-width:1024px){ .stats__cell{padding:3rem 0} }
+@media (min-width:640px){
+  .stats__cell:nth-child(even){border-left:1px solid var(--line);padding-left:2rem}
+}
+@media (min-width:1024px){
+  .stats__cell:nth-child(even){border-left:0;padding-left:0}
+  .stats__cell:not(:nth-child(4n+1)){border-left:1px solid var(--line);padding-left:2rem}
+}
+.stats__figure{
+  font-family:var(--font-display);font-size:var(--display);line-height:1;letter-spacing:-0.01em;
+  color:var(--foreground);transition:color 340ms var(--ease-out);
+}
+.stats__cell:hover .stats__figure{color:var(--accent)}
+.stats__label{
+  max-width:20ch;font-size:var(--body);text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);
+}
+
+/* ---------- 8. voices ---------- */
+.voices{padding:var(--section) var(--gutter)}
+.voices__heading{
+  margin-top:1.5rem;font-family:var(--font-display);text-transform:uppercase;
+  line-height:1;letter-spacing:-0.01em;font-size:var(--h2);
+}
+.voices__body{margin-top:4rem;display:grid;grid-template-columns:1fr;gap:var(--gutter)}
+@media (min-width:1024px){ .voices__body{grid-template-columns:repeat(12,1fr)} }
+.voices__list{grid-column:span 1}
+@media (min-width:1024px){ .voices__list{grid-column:span 5} .voices__feature{grid-column:span 7} }
+.voices__item{
+  display:flex;align-items:baseline;gap:1.25rem;width:100%;text-align:left;
+  border-top:1px solid var(--line);padding:1.75rem 0;
+}
+.voices__item:last-child{border-bottom:1px solid var(--line)}
+.voices__n{font-size:var(--eyebrow);font-variant-numeric:tabular-nums;letter-spacing:0.18em;color:var(--muted)}
+.voices__name{
+  font-family:var(--font-sans);font-size:var(--h3);font-weight:600;letter-spacing:-0.01em;color:var(--muted);
+}
+.voices__role{margin-top:0.25rem;font-size:var(--eyebrow);text-transform:uppercase;letter-spacing:0.18em;color:var(--muted)}
+.voices__rule{display:block;height:1px;width:0;background:var(--accent);transition:width 340ms var(--ease-out);margin-inline-start:auto}
+.voices__item.is-active .voices__n{color:var(--accent)}
+.voices__item.is-active .voices__name{color:var(--foreground)}
+.voices__item.is-active .voices__rule{width:2.5rem}
+.voices__feature{display:grid;grid-template-columns:1fr;gap:2rem}
+@media (min-width:640px){ .voices__feature{grid-template-columns:1fr auto;align-items:flex-start} }
+.voices__quote{order:2;max-width:30ch;font-family:var(--font-sans);font-size:var(--h3);font-weight:500;line-height:1.3;letter-spacing:-0.01em;color:var(--foreground)}
+@media (min-width:640px){ .voices__quote{order:1} }
+.voices__word{display:inline-block;transform:translateY(18px);opacity:0;transition:transform 520ms var(--ease-quart),opacity 520ms var(--ease-quart)}
+.voices__word.in{transform:none;opacity:1}
+.voices__by{margin-top:2rem;font-size:var(--eyebrow);text-transform:uppercase;letter-spacing:0.18em;color:var(--muted)}
+.voices__portrait{order:1;width:100%}
+@media (min-width:640px){ .voices__portrait{order:2;width:16rem} }
+.voices__portrait .liquid{aspect-ratio:4/5;width:100%;border-radius:0.125rem;opacity:0;transform:scale(1.06);transition:opacity 640ms var(--ease-expo),transform 640ms var(--ease-expo)}
+.voices__portrait .liquid.in-view{opacity:1;transform:none}
+
+/* ---------- 9. footer ---------- */
+.contact{padding-top:var(--section);padding-inline:var(--gutter)}
+.contact__heading{
+  margin-top:1.5rem;max-width:18ch;font-family:var(--font-display);text-transform:uppercase;
+  line-height:0.95;letter-spacing:-0.01em;font-size:var(--h1);
+}
+@media (min-width:640px){ .contact__heading{font-size:var(--display)} }
+.contact__body{margin-top:2rem;max-width:44ch;font-size:var(--lead);color:var(--muted)}
+.contact__email{
+  margin-top:3rem;display:inline-flex;align-items:baseline;gap:0.75rem;
+  font-family:var(--font-sans);font-size:var(--h3);font-weight:600;letter-spacing:-0.01em;
+  word-break:break-all;color:var(--foreground);
+  transition:color 340ms var(--ease-out),transform 340ms var(--ease-out);
+}
+@media (min-width:640px){ .contact__email{font-size:var(--h1);gap:1rem} }
+.contact__email:hover{color:var(--accent);transform:translateX(14px)}
+.contact__email span{color:var(--accent)}
+.footer-bar{
+  margin-top:var(--section);border-top:1px solid var(--line);padding:3rem 0;
+  display:grid;grid-template-columns:1fr;gap:2.5rem;
+}
+@media (min-width:1024px){ .footer-bar{grid-template-columns:repeat(12,1fr)} }
+.footer-bar__sig{grid-column:span 1}
+@media (min-width:1024px){ .footer-bar__sig{grid-column:span 6} .footer-bar__social{grid-column:span 3} .footer-bar__copy{grid-column:span 3;text-align:right} }
+.footer-bar__sig p{font-family:var(--font-display);font-size:var(--h2);text-transform:uppercase;line-height:1;letter-spacing:-0.01em}
+.footer-bar__sig small{display:block;margin-top:1rem;font-size:var(--eyebrow);text-transform:uppercase;letter-spacing:0.22em;color:var(--muted)}
+.footer-bar__social{grid-column:span 1}
+.footer-bar__social a{
+  display:flex;align-items:center;gap:0.5rem;font-size:var(--body);color:var(--muted);
+  padding:0.35rem 0;transition:color 220ms ease-out;
+}
+.footer-bar__social a::before{content:"";display:block;height:1px;width:0;background:var(--accent);transition:width 340ms var(--ease-out)}
+.footer-bar__social a:hover{color:var(--foreground)}
+.footer-bar__social a:hover::before{width:1.5rem}
+.footer-bar__copy{grid-column:span 1;font-size:var(--eyebrow);text-transform:uppercase;letter-spacing:0.18em;color:var(--muted)}
+
+/* ---------- liquid image ---------- */
+.liquid{position:relative;overflow:hidden;background:var(--surface);display:block}
+.liquid--bare{background:transparent;overflow:visible}
+.liquid__media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.liquid__placeholder{
+  position:absolute;inset:0;
+  background:radial-gradient(130% 130% at 30% 15%,var(--surface-2),var(--background));
+  display:grid;place-items:center;font-family:var(--font-display);text-transform:uppercase;
+  font-size:var(--h3);letter-spacing:0.02em;color:var(--muted);opacity:0.6;
+}
+.liquid__gray{
+  position:absolute;inset:0;background:#08080a;mix-blend-mode:color;opacity:0.88;
+  transition:opacity 380ms ease-out;pointer-events:none;
+}
+.liquid__glow{
+  position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 340ms ease-out;
+  background:linear-gradient(120deg,transparent 30%,color-mix(in srgb,var(--accent) 35%,transparent) 50%,transparent 70%);
+}
+.liquid__vignette{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 120% at 50% 120%,color-mix(in srgb,#08080a 70%,transparent),transparent 60%);
+}
+.liquid.has-img .liquid__placeholder{display:none}
+.liquid--bare .liquid__gray,.liquid--bare .liquid__glow,.liquid--bare .liquid__vignette,.liquid--bare .liquid__placeholder{display:none}
+.liquid.is-hot .liquid__gray{opacity:0}
+.liquid.is-hot .liquid__glow{opacity:1}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  .preloader{display:none}
+  .marquee__track{animation:none}
+  .line > span,.reveal,.hero__cue,.hero__name .letter,.voices__word,.voices__portrait .liquid{
+    transition:none!important;transform:none!important;opacity:1!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- 1. preloader -->
+<div class="preloader" id="preloader">
+  <div class="preloader__bg"></div>
+  <div class="preloader__brand">Marcus Vane</div>
+  <div class="preloader__count"><span id="preCount">0</span><b>%</b></div>
+</div>
+
+<!-- 2. nav -->
+<header class="site-header">
+  <nav class="nav">
+    <a class="nav__logo" href="#top">
+      <span class="nav__badge">MV</span>
+      <span class="nav__name">Marcus Vane</span>
+    </a>
+    <ul class="nav__links">
+      <li><a class="nav__link" href="#story">Story</a></li>
+      <li><a class="nav__link" href="#ventures">Ventures</a></li>
+      <li><a class="nav__link" href="#impact">Impact</a></li>
+      <li><a class="nav__link" href="#voices">Voices</a></li>
+      <li><a class="nav__link" href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <i></i><i></i><i></i>
+    </button>
+  </nav>
+</header>
+<div class="menu" id="menu">
+  <a class="menu__link" href="#story">Story</a>
+  <a class="menu__link" href="#ventures">Ventures</a>
+  <a class="menu__link" href="#impact">Impact</a>
+  <a class="menu__link" href="#voices">Voices</a>
+  <a class="menu__link" href="#contact">Contact</a>
+</div>
+
+<main>
+  <!-- 3. hero -->
+  <section class="hero" id="top">
+    <div class="hero__top">
+      <h2 class="hero__roles">
+        <span class="line"><span>Founder</span></span>
+        <span class="line"><span>Investor</span></span>
+        <span class="line"><span>Operator</span></span>
+        <span class="line"><span>Contrarian</span></span>
+      </h2>
+      <p class="hero__desc reveal">I start companies that shouldn't be possible — then make them inevitable. Four exits, one playbook: conviction before consensus.</p>
+    </div>
+
+    <div class="hero__portrait">
+      <figure class="liquid liquid--bare" role="img" aria-label="Marcus Vane portrait">
+        <video class="liquid__media" autoplay muted loop playsinline preload="auto"
+          poster="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/hero/portrait.webp"
+          src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/hero/hero.mp4"></video>
+      </figure>
+    </div>
+
+    <div class="hero__fade"></div>
+
+    <h1 class="hero__name">
+      <span class="line"><span class="hero__letters" data-word="Marcus"></span></span>
+      <span class="line"><span class="hero__letters" data-word="Vane"></span></span>
+    </h1>
+
+    <div class="hero__cue">Scroll to enter</div>
+  </section>
+
+  <!-- 4. marquee -->
+  <section class="marquee" aria-label="Operating principles">
+    <div class="marquee__track" id="marqueeTrack"></div>
+  </section>
+
+  <!-- 5. story -->
+  <section class="story" id="story">
+    <div class="story__grid">
+      <div class="story__left">
+        <p class="eyebrow reveal">The Story</p>
+        <h2 class="story__heading reveal-lines">Conviction is a competitive advantage.</h2>
+        <p class="story__body reveal">For twenty years I've backed the version of the future most people couldn't see yet. From a dorm-room prototype to companies serving a hundred million people, the through-line never changed: find the hard problem everyone avoids, assemble the team nobody else could, and out-stubborn the doubt.</p>
+      </div>
+      <div class="story__right">
+        <ul class="principles">
+          <li class="reveal reveal--line">
+            <span class="principles__n">01</span>
+            <div>
+              <h3>Move before it's obvious</h3>
+              <p>The best opportunities look like mistakes right up until they look inevitable. I commit while the room is still hesitating.</p>
+            </div>
+          </li>
+          <li class="reveal reveal--line">
+            <span class="principles__n">02</span>
+            <div>
+              <h3>Hire founders, not employees</h3>
+              <p>I build teams of people who would start their own thing — then give them a reason not to. Ownership compounds faster than talent alone.</p>
+            </div>
+          </li>
+          <li class="reveal reveal--line">
+            <span class="principles__n">03</span>
+            <div>
+              <h3>Distribution is the product</h3>
+              <p>Genius unshipped is a hobby. Every venture is engineered around how it reaches the people it was built for.</p>
+            </div>
+          </li>
+          <li class="reveal reveal--line">
+            <span class="principles__n">04</span>
+            <div>
+              <h3>Play the long game loudly</h3>
+              <p>Patience and ambition are not opposites. I think in decades and act with urgency every single day.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ventures -->
+  <section class="ventures" id="ventures">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal">Selected Ventures</p>
+        <h2 class="heading-xl reveal-lines">The work that moved markets.</h2>
+      </div>
+      <p class="section-head__label">04 / Companies</p>
+    </div>
+
+    <ul class="ventures__list" id="venturesList"></ul>
+  </section>
+
+  <!-- 7. impact -->
+  <section class="impact" id="impact">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal">By The Numbers</p>
+        <h2 class="impact__heading reveal-lines">Two decades, measured.</h2>
+      </div>
+    </div>
+    <dl class="stats">
+      <div class="stats__cell reveal reveal--line">
+        <dd class="stats__figure">4</dd>
+        <dt class="stats__label">Companies founded &amp; exited</dt>
+      </div>
+      <div class="stats__cell reveal reveal--line">
+        <dd class="stats__figure">$3.2B</dd>
+        <dt class="stats__label">Enterprise value created</dt>
+      </div>
+      <div class="stats__cell reveal reveal--line">
+        <dd class="stats__figure">120M+</dd>
+        <dt class="stats__label">People served by his products</dt>
+      </div>
+      <div class="stats__cell reveal reveal--line">
+        <dd class="stats__figure">2,400</dd>
+        <dt class="stats__label">Jobs created across ventures</dt>
+      </div>
+    </dl>
+  </section>
+
+  <!-- 8. voices -->
+  <section class="voices" id="voices">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal">Voices</p>
+        <h2 class="voices__heading reveal-lines">What they say.</h2>
+      </div>
+    </div>
+    <div class="voices__body">
+      <div class="voices__list">
+        <ul id="voicesList"></ul>
+      </div>
+      <div class="voices__feature">
+        <blockquote class="voices__quote">
+          <p id="voiceQuote"></p>
+          <footer class="voices__by" id="voiceBy"></footer>
+        </blockquote>
+        <div class="voices__portrait">
+          <figure class="liquid" role="img" aria-label="Voice portrait" id="voicePortrait">
+            <img class="liquid__media" alt="" id="voiceImg">
+            <span class="liquid__placeholder" id="voicePlaceholder"></span>
+            <span class="liquid__gray"></span>
+            <span class="liquid__glow"></span>
+            <span class="liquid__vignette"></span>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. contact footer -->
+  <footer class="contact" id="contact">
+    <p class="eyebrow reveal">Let's Build</p>
+    <h2 class="contact__heading reveal-lines">Have something the world says can't be done?</h2>
+    <p class="contact__body reveal">That's usually where I start. I read every message I'm sent.</p>
+    <a class="contact__email" href="mailto:hello@marcusvane.com">hello@marcusvane.com <span>↗</span></a>
+
+    <div class="footer-bar">
+      <div class="footer-bar__sig">
+        <p>Marcus Vane</p>
+        <small>Designed &amp; built with conviction.</small>
+      </div>
+      <nav class="footer-bar__social" aria-label="Social">
+        <ul>
+          <li><a href="https://www.linkedin.com" target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
+          <li><a href="https://x.com" target="_blank" rel="noreferrer noopener">X / Twitter</a></li>
+          <li><a href="https://substack.com" target="_blank" rel="noreferrer noopener">Substack</a></li>
+        </ul>
+      </nav>
+      <p class="footer-bar__copy">© 2026 Marcus Vane. All rights reserved.</p>
+    </div>
+  </footer>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="liquid-filter">
+    <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"></feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"></feDisplacementMap>
+  </filter>
+</svg>
+
+<script type="importmap">
+{ "imports": { "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs" } }
+</script>
+
+<script>
+/* adaptive grid scale-up above 1920px */
+const FONT_BASE = 16, BASE_W = 1920, COEF = 0.6666;
+function applyAdaptiveGrid(){
+  const w = window.innerWidth;
+  const reduction = ((BASE_W - w) / BASE_W) * 100 * COEF;
+  const size = FONT_BASE - (FONT_BASE * reduction) / 100;
+  if (size > FONT_BASE) document.documentElement.style.fontSize = size + "px";
+  else document.documentElement.style.removeProperty("font-size");
+}
+applyAdaptiveGrid();
+addEventListener("resize", applyAdaptiveGrid);
+</script>
+
+<script type="module">
+import Lenis from "lenis";
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const lenis = new Lenis({ smoothWheel: true });
+window.lenis = lenis;
+function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+requestAnimationFrame(raf);
+
+/* anchor links through lenis */
+document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  a.addEventListener("click", function (e) {
+    const el = document.querySelector(a.getAttribute("href"));
+    if (!el) return;
+    e.preventDefault();
+    lenis.scrollTo(el);
+    closeMenu();
+  });
+});
+
+/* ---------- data ---------- */
+const VENTURES = [
+  { name: "Helix Robotics", cat: "Industrial Automation", year: "2019", outcome: "Acquired — $1.1B",
+    blurb: "Reinvented warehouse logistics with autonomous fleets now running in 40 countries.",
+    img: "ventures/venture-01.webp" },
+  { name: "Northwind Energy", cat: "Climate Infrastructure", year: "2015", outcome: "IPO — NYSE: NWND",
+    blurb: "Brought utility-scale storage to the grid years before the market believed it was viable.",
+    img: "ventures/venture-02.webp" },
+  { name: "Cadence Health", cat: "Digital Medicine", year: "2011", outcome: "Acquired — $640M",
+    blurb: "Put a clinician in every pocket and rewired how chronic care gets delivered.",
+    img: "ventures/venture-03.webp" },
+  { name: "Vane Capital", cat: "Venture Investing", year: "2008", outcome: "Active — $900M AUM",
+    blurb: "Backing the next generation of contrarian founders building hard, durable companies.",
+    img: "ventures/venture-04.webp" }
+];
+const VOICES = [
+  { quote: "Marcus saw the market three years before the rest of us. Betting alongside him changed the trajectory of my entire career.",
+    name: "Elena Cardoso", role: "Managing Partner, Meridian Ventures", img: "voices/voice-01.webp" },
+  { quote: "He doesn't just write checks — he gets in the trenches at 6am and refuses to leave until the impossible part is solved.",
+    name: "David Okonkwo", role: "Founder & CEO, Cadence Health", img: "voices/voice-02.webp" },
+  { quote: "The most demanding mentor I've ever had, and the only reason our company survived its first winter. Relentless, generous, right.",
+    name: "Priya Nandakumar", role: "CEO, Northwind Energy", img: "voices/voice-03.webp" }
+];
+const MARQUEE = ["Build Bold", "Scale Relentlessly", "Think In Decades", "Bet On People", "Ship The Future"];
+const BUCKET = "https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/";
+
+/* ---------- marquee (list rendered twice) ---------- */
+(function buildMarquee(){
+  const track = document.getElementById("marqueeTrack");
+  const html = MARQUEE.map(function (w) { return '<span class="marquee__word">' + w + "</span>"; }).join("");
+  track.innerHTML = html + html;
+})();
+
+/* ---------- ventures ---------- */
+(function buildVentures(){
+  const list = document.getElementById("venturesList");
+  list.innerHTML = VENTURES.map(function (v, i) {
+    return '<li class="reveal reveal--deep" style="transition-delay:' + (i % 2 === 1 ? 120 : 0) + 'ms">' +
+      '<article class="venture">' +
+        '<div class="venture__media">' +
+          '<figure class="liquid" role="img" aria-label="' + v.name + '">' +
+            '<img class="liquid__media" alt="" src="' + BUCKET + v.img + '">' +
+            '<span class="liquid__placeholder">' + v.name + '</span>' +
+            '<span class="liquid__gray"></span><span class="liquid__glow"></span><span class="liquid__vignette"></span>' +
+          '</figure>' +
+        '</div>' +
+        '<div class="venture__row">' +
+          '<div>' +
+            '<h3 class="venture__name">' + v.name + '</h3>' +
+            '<p class="venture__blurb">' + v.blurb + '</p>' +
+          '</div>' +
+          '<div class="venture__meta">' +
+            '<p class="venture__year">' + v.year + '</p>' +
+            '<p class="venture__outcome">' + v.outcome + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<p class="venture__cat">' + v.cat + '</p>' +
+      '</article></li>';
+  }).join("");
+})();
+
+/* ---------- voices ---------- */
+(function buildVoices(){
+  const list = document.getElementById("voicesList");
+  list.innerHTML = VOICES.map(function (v, i) {
+    return '<li><button class="voices__item" data-i="' + i + '">' +
+      '<span class="voices__n">0' + (i + 1) + '</span>' +
+      '<span><span class="voices__name">' + v.name + '</span>' +
+      '<span class="voices__role" style="display:block">' + v.role + '</span></span>' +
+      '<span class="voices__rule"></span>' +
+      '</button></li>';
+  }).join("");
+})();
+
+/* ---------- liquid filter wiring ---------- */
+const turbulence = document.querySelector("#liquid-filter feTurbulence");
+const displacement = document.querySelector("#liquid-filter feDisplacementMap");
+const canHover = matchMedia("(hover: hover) and (min-width: 769px)").matches;
+
+function ramp(el, from, to, dur, ease, write){
+  const t0 = performance.now();
+  function step(now){
+    const p = Math.min((now - t0) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    write(from + (to - from) * e);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+if (!reduce && canHover) {
+  document.querySelectorAll(".liquid").forEach(function (fig){
+    const maxScale = fig.classList.contains("liquid--bare") ? 30 : 28;
+    let active = false;
+    fig.addEventListener("pointerenter", function (){
+      if (active) return; active = true;
+      fig.classList.add("is-hot");
+      ramp(fig, 1, maxScale, 520, "ease", function (v){ displacement.setAttribute("scale", v.toFixed(2)); });
+      ramp(fig, 0.009, 0.022, 520, "ease", function (v){ turbulence.setAttribute("baseFrequency", v.toFixed(4)); });
+    });
+    fig.addEventListener("pointerleave", function (){
+      if (!active) return; active = false;
+      fig.classList.remove("is-hot");
+      ramp(fig, maxScale, 1, 520, "ease", function (v){ displacement.setAttribute("scale", v.toFixed(2)); });
+      ramp(fig, 0.022, 0.009, 520, "ease", function (v){ turbulence.setAttribute("baseFrequency", v.toFixed(4)); });
+    });
+  });
+}
+
+/* hide the branded placeholder once the real image is in */
+function markLoadedImages(){
+  document.querySelectorAll(".liquid img, .liquid video").forEach(function (el){
+    const fig = el.closest(".liquid");
+    if (!fig) return;
+    const done = function (){ fig.classList.add("has-img"); };
+    if (el.tagName === "IMG" && el.complete && el.naturalWidth) done();
+    else el.addEventListener("load", done, { once: true });
+    if (el.tagName === "VIDEO" && el.readyState >= 2) done();
+  });
+}
+markLoadedImages();
+setTimeout(markLoadedImages, 1200);
+
+/* ---------- hero name letters ---------- */const heroLines = Array.prototype.slice.call(document.querySelectorAll(".hero__letters"));
+heroLines.forEach(function (wrap){
+  const word = wrap.getAttribute("data-word");
+  wrap.innerHTML = word.split("").map(function (ch){
+    return '<span class="letter">' + ch + "</span>";
+  }).join("");
+});
+
+/* the surname is authored at 28rem against a 1920 canvas; on narrower viewports that
+   clips the first and last letter, so scale it down only when it would overflow */
+function fitHeroName(){
+  const h1 = document.querySelector(".hero__name");
+  if (!h1) return;
+  h1.style.removeProperty("font-size");
+  if (!matchMedia("(min-width: 640px)").matches) return;
+  let widest = 0;
+  h1.querySelectorAll(".line > span").forEach(function (s){
+    widest = Math.max(widest, s.getBoundingClientRect().width);
+  });
+  const avail = h1.clientWidth;
+  if (widest > avail) {
+    const size = parseFloat(getComputedStyle(h1).fontSize);
+    h1.style.fontSize = (size * (avail / widest) * 0.97) + "px";
+    h1.dataset.fit = "scaled";
+  }
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroName);
+addEventListener("resize", fitHeroName);
+setTimeout(fitHeroName, 800);
+
+/* ---------- line splitting for headings ---------- */
+function splitLines(el){
+  if (el.dataset.split === "1") return [];
+  const words = el.textContent.trim().split(/\s+/);
+  el.innerHTML = words.map(function (w){ return '<span class="w">' + w + "</span>"; }).join(" ");
+  const spans = Array.prototype.slice.call(el.querySelectorAll(".w"));
+  const lines = [];
+  let top = null, current = null;
+  spans.forEach(function (s){
+    if (top === null || Math.abs(s.offsetTop - top) > 2) {
+      top = s.offsetTop; current = []; lines.push(current);
+    }
+    current.push(s);
+  });
+  el.innerHTML = "";
+  const lineEls = lines.map(function (group){
+    const line = document.createElement("span");
+    line.className = "line";
+    const inner = document.createElement("span");
+    inner.textContent = group.map(function (s){ return s.textContent; }).join(" ");
+    line.appendChild(inner);
+    el.appendChild(line);
+    return line;
+  });
+  el.dataset.split = "1";
+  return lineEls;
+}
+
+const headingEls = Array.prototype.slice.call(document.querySelectorAll(".reveal-lines"));
+headingEls.forEach(function (h){ splitLines(h); });
+
+/* ---------- in-view reveals ---------- */
+function initReveals(){
+  const nodes = document.querySelectorAll(".reveal, .reveal-lines, .voices__portrait .liquid");
+  if (reduce || !("IntersectionObserver" in window)) {
+    nodes.forEach(function (n){ n.classList.add("in-view"); });
+    document.querySelectorAll(".line > span").forEach(function (s){ s.style.transform = "none"; s.style.opacity = "1"; });
+    return;
+  }
+  const io = new IntersectionObserver(function (entries){
+    entries.forEach(function (entry){
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      if (el.classList.contains("reveal-lines")) {
+        const kids = el.querySelectorAll(".line > span");
+        kids.forEach(function (k, i){
+          k.style.transitionDelay = (i * 90) + "ms";
+          k.style.transform = "none"; k.style.opacity = "1";
+        });
+      } else {
+        el.classList.add("in-view");
+      }
+      io.unobserve(el);
+    });
+  }, { threshold: 0 });
+  nodes.forEach(function (n){ io.observe(n); });
+}
+initReveals();
+
+/* staggered delays for principles / stats / ventures */
+document.querySelectorAll(".principles li").forEach(function (li, i){
+  li.style.transitionDelay = (i * 90) + "ms";
+});
+document.querySelectorAll(".stats__cell").forEach(function (c, i){
+  c.style.transitionDelay = (i * 110) + "ms";
+});
+
+/* ---------- voices interaction ---------- */
+const voiceQuote = document.getElementById("voiceQuote");
+const voiceBy = document.getElementById("voiceBy");
+const voiceImg = document.getElementById("voiceImg");
+const voicePlaceholder = document.getElementById("voicePlaceholder");
+
+function speakQuote(text){
+  voiceQuote.innerHTML = text.split(" ").map(function (w){
+    return '<span class="voices__word">' + w + "</span>";
+  }).join(" ");
+  const words = voiceQuote.querySelectorAll(".voices__word");
+  words.forEach(function (w, i){
+    if (reduce) { w.classList.add("in"); return; }
+    w.style.transitionDelay = (i * 22) + "ms";
+    requestAnimationFrame(function (){ w.classList.add("in"); });
+  });
+}
+
+function setVoice(i){
+  const v = VOICES[i];
+  document.querySelectorAll(".voices__item").forEach(function (b){
+    b.classList.toggle("is-active", Number(b.dataset.i) === i);
+  });
+  speakQuote("“" + v.quote + "”");
+  voiceBy.textContent = v.name + " — " + v.role;
+  voiceImg.src = BUCKET + v.img;
+  voicePlaceholder.textContent = v.name;
+}
+document.getElementById("voicesList").addEventListener("click", function (e){
+  const btn = e.target.closest(".voices__item");
+  if (btn) setVoice(Number(btn.dataset.i));
+});
+setVoice(0);
+
+/* ---------- mobile menu ---------- */
+const burger = document.getElementById("burger");
+const menu = document.getElementById("menu");
+function closeMenu(){
+  burger.classList.remove("is-open");
+  menu.classList.remove("is-open");
+  burger.setAttribute("aria-expanded", "false");
+}
+burger.addEventListener("click", function (){
+  const open = !menu.classList.contains("is-open");
+  burger.classList.toggle("is-open", open);
+  menu.classList.toggle("is-open", open);
+  burger.setAttribute("aria-expanded", String(open));
+  menu.querySelectorAll(".menu__link").forEach(function (a, i){
+    a.style.transitionDelay = open ? (120 + i * 70) + "ms" : "0ms";
+  });
+});
+
+/* ---------- preloader ---------- */
+const pre = document.getElementById("preloader");
+const preCount = document.getElementById("preCount");
+const REVEAL_DELAY = 2500;
+
+function playHero(){
+  const lines = document.querySelectorAll(".hero__name .line");
+  lines.forEach(function (line, li){
+    const letters = line.querySelectorAll(".letter");
+    letters.forEach(function (l, i){
+      setTimeout(function (){ l.classList.add("in"); }, li * 240 + i * 52);
+    });
+  });
+  document.querySelectorAll(".hero__roles .line > span").forEach(function (s, i){
+    setTimeout(function (){ s.style.transform = "none"; s.style.opacity = "1"; }, 200 + i * 80);
+  });
+  setTimeout(function (){ document.querySelector(".hero__desc").classList.add("in-view"); }, 400);
+  setTimeout(function (){ document.querySelector(".hero__cue").classList.add("in"); }, 900);
+}
+
+if (reduce) {
+  pre.remove();
+  lenis.start();
+  document.querySelectorAll(".hero__name .letter").forEach(function (l){ l.classList.add("in"); });
+  document.querySelectorAll(".hero__roles .line > span").forEach(function (s){ s.style.transform = "none"; s.style.opacity = "1"; });
+  document.querySelector(".hero__cue").classList.add("in");
+} else {
+  lenis.stop();
+  window.scrollTo(0, 0);
+  const t0 = performance.now();
+  const DUR = 2000;
+  function tick(now){
+    const p = Math.min((now - t0) / DUR, 1);
+    preCount.textContent = String(Math.round(100 * p));
+    if (p < 1) { requestAnimationFrame(tick); return; }
+    preCount.textContent = "100";
+    setTimeout(function (){ pre.classList.add("is-fading"); }, 0);
+    setTimeout(function (){
+      pre.classList.add("is-wiped");
+      pre.setAttribute("aria-hidden", "true");
+      pre.style.pointerEvents = "none";
+      lenis.start();
+      setTimeout(function (){ pre.remove(); }, 700);
+    }, 500);
+  }
+  requestAnimationFrame(tick);
+
+  setTimeout(playHero, REVEAL_DELAY);
+}
+</script>
+</body>
+</html>

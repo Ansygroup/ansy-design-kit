@@ -116,3 +116,11 @@ Photography is the budget. Each photo is re-encoded to WebP at the width it is d
 ## Fonts
 
 All type is self-hosted Google Fonts, latin or arabic subsets, chosen per industry in `type-library.md`. Thmanyah (خط ثمانية) is **not** embedded anywhere in this kit and must not be: its licence forbids redistributing or hosting the files, web embedding included. See the note in `type-library.md`.
+
+## labs/marcus-vane
+
+A single-file page built as a fidelity test of a written design spec, not our design. The layout,
+copy, colours, timings and the imagery it loads belong to a third party; the images and video are
+linked from that third party's public storage and are not stored in this repo. It exists to measure
+what a fully specified prompt produces, and the findings from it are in `docs/design-rules.md`.
+It is not for sale, not a template, and not part of the kit's offering.
