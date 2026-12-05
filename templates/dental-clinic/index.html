@@ -139,11 +139,12 @@
   html.is-splashing body { overflow: hidden; }
   .splash {
     position: fixed; inset: 0; z-index: 400;
-    display: grid; place-content: center; justify-items: center; gap: var(--space-s);
+    display: none; place-content: center; justify-items: center; gap: var(--space-s);
     background: var(--paper); color: var(--ink); text-align: center;
     transition: opacity 600ms var(--ease-out), visibility 600ms var(--ease-out);
   }
   .splash.is-splash-out { opacity: 0; visibility: hidden; }
+  html.is-splashing .splash { display: grid; }
   .splash__count {
     font-family: var(--font-mono); font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1;
     font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
@@ -494,7 +495,7 @@
     </div>
     <div>
       <h2>Practice</h2>
-      <p class="small"><a href="#treatments">Treatments</a><br><a href="#prices">Prices</a><br><a href="#team">Team</a><br><a href="https://www.gdc-uk.org" rel="noopener">GDC register</a></p>
+      <p class="small"><a href="#treatments">Treatments</a><br><a href="#prices">Prices</a><br><a href="#team">Team</a></p>
     </div>
   </div>
   <div class="wrap" style="margin-block-start: var(--space-l)">
