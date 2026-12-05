@@ -23,7 +23,8 @@ Kit index: https://ansygroup.github.io/ansy-design-kit/
 ```
 assets/css/tokens.css     type scale, space, radii, shadows, motion, 3 palettes, Arabic stack
 assets/css/base.css       reset, layout, components (buttons, cards, marquee, header, forms)
-assets/js/motion.js       reveal, stagger, parallax, magnetic buttons, header state, page enter
+assets/js/motion.js       reveal, stagger, parallax, magnetic buttons, reactive media, progress, header state
+assets/img/               WebP photography at 320/480/640/800/1200/1600, served by srcset
 templates/                four complete pages, each with its own composition CSS in <head>
 unslop-checklist.md       the ten passes every page must survive
 prompt-pack.md            image briefs and copy briefs so any agent can match the kit
@@ -92,3 +93,17 @@ The dental template is also built as React + Tailwind, from the same tokens and 
 Motion is the same set of behaviours as components: `Reveal`, `MaskReveal`, `Magnetic`, `Parallax`, `Reactive` (pointer-reactive media) and `Progress` (scroll-linked reading bar) in `src/components/motion.jsx`.
 
 React adds about 64 kB gzipped of runtime over the static build. It stays inside the 300 kB page budget once the WebP photography at displayed size is counted, but it is the heavier of the two. The static HTML stays the delivery format for client pages; React is the reference port for teams that want components.
+
+## Weight and speed, measured
+
+Measured on the deployed pages, not on the source. "Mobile" is the transfer a 390 px phone asks for; the browser picks the `srcset` step that fits the screen.
+
+| Template | HTML+CSS+JS (gzip) | Images (phone) | Total transferred, phone | FCP (phone viewport) |
+| --- | --- | --- | --- | --- |
+| Dental clinic | 11 kB | 53 kB | 65 kB | see report |
+| Bakery | 11 kB | 212 kB | 223 kB | see report |
+| Bakery - العربية | 11 kB | 212 kB | 223 kB | see report |
+| Law firm | 11 kB | 47 kB | 58 kB | see report |
+| Dental clinic, React | 82 kB | 53 kB | 135 kB | see report |
+
+Photography is the budget. Each photo is re-encoded to WebP at the width it is displayed at, and the hero preload carries the same `imagesrcset` so the browser never downloads two sizes of the same picture.

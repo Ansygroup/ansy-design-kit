@@ -34,3 +34,7 @@ Kept here because they are credited alternatives for the same slots: Atikah Akht
 ## Before this goes to a real client
 
 The photographs are licensed for commercial use, but a real clinic, bakery or firm will want their own premises, their own staff and their own food. Swap the images first, keep the crops, and update this file. Every template credits the source in its footer as well.
+
+## Image files
+
+Every photograph above is now served from `assets/img/` as WebP, re-encoded at the size it is displayed at (three widths per photo, offered through `srcset`/`sizes`, plus a matching `imagesrcset` preload for the hero). The originals are still the Unsplash photos listed above, under the same Unsplash License. Nothing is hotlinked, so no third-party image host sits on the critical path.
