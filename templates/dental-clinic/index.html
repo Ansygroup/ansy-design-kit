@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Northgate Dental Studio — private dentistry in Leeds</title>
 <meta name="description" content="A private dental practice in Northgate, Leeds. Same-week emergency slots, fixed prices quoted before treatment, and a team that explains everything in plain English.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Northgate Dental Studio">
+<meta property="og:title" content="Northgate Dental Studio — private dentistry in Leeds">
+<meta property="og:description" content="A private dental practice in Northgate, Leeds. Same-week emergency slots, fixed prices quoted before treatment, and a team that explains everything in plain English.">
+<meta property="og:url" content="https://ansygroup.github.io/ansy-design-kit/templates/dental-clinic/">
+<meta property="og:image" content="https://ansygroup.github.io/ansy-design-kit/assets/img/dental-hero-800.webp">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Northgate Dental Studio — private dentistry in Leeds">
+<meta name="twitter:description" content="A private dental practice in Northgate, Leeds. Same-week emergency slots, fixed prices quoted before treatment, and a team that explains everything in plain English.">
+<meta name="twitter:image" content="https://ansygroup.github.io/ansy-design-kit/assets/img/dental-hero-800.webp">
+<link rel="icon" href="../../assets/brand/northgate-symbol.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0d6e63">
 <link rel="stylesheet" href="/ansy-design-kit/assets/css/type/clinic-clean.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/ansy-design-kit/assets/fonts/geist-100-900-latin.woff2">
@@ -100,13 +112,20 @@
   details[open] summary::after { content: "–"; }
   details p { margin-block-start: var(--space-xs); color: var(--ink-2); max-width: var(--measure); }
 
-  .band { background: var(--accent-2); color: #f2fbf9; }
-  .band .eyebrow { color: rgba(242, 251, 249, 0.72); }
+  .band { background: var(--accent); color: #f2fbf9; }
+  .band .eyebrow { color: rgba(242, 251, 249, 0.85); }
   .band .btn { --btn-bg: #f2fbf9; --btn-fg: #0b2b26; }
   .band .btn--ghost { --btn-bg: transparent; --btn-fg: #f2fbf9; border-color: rgba(242, 251, 249, 0.4); }
   .band h2 { font-size: var(--step-5); }
-  .band__grid { display: grid; gap: var(--space-l); align-items: end; }
-  @media (min-width: 56rem) { .band__grid { grid-template-columns: 1.4fr 0.6fr; } }
+  .band__grid { display: grid; gap: var(--space-l); align-items: start; }
+  .form-row { display: grid; gap: var(--space-s); }
+  @media (min-width: 30rem) { .form-row { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: var(--space-3xs); }
+  .field label { font-size: var(--step--2); letter-spacing: var(--tracking-label); text-transform: uppercase; color: rgba(242,251,249,0.85); }
+  .field input, .field select { inline-size: 100%; padding: 0.7rem 0.85rem; border: 1px solid rgba(255,255,255,0.38); border-radius: var(--radius-xs); background: rgba(255,255,255,0.1); color: #f2fbf9; font: inherit; }
+  .field select option { color: #0d1a1c; }
+  .field input:focus, .field select:focus { border-color: #f2fbf9; outline: none; }
+  @media (min-width: 56rem) { .band__grid { grid-template-columns: 1fr 1fr; } }
 
   .footer-grid { display: grid; gap: var(--space-l); }
   @media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.2fr 0.8fr 0.8fr; } }
@@ -367,11 +386,42 @@
         <a class="btn" href="tel:+441134560180" data-magnetic="8">Call 0113 456 0180
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2 4.5 1.5v3A2.5 2.5 0 0 1 18.5 21C10.5 21 3 13.5 3 5.5A2.5 2.5 0 0 1 6.5 3Z"/></svg>
         </a>
-        <a class="btn btn--ghost" href="mailto:hello@northgatedental.co.uk?subject=Appointment%20request">Email the practice</a>
-        <p class="tiny" style="color: rgba(242,251,249,0.66)">Mon–Thu 8:00–18:30 · Fri 8:00–17:00 · Sat 9:00–13:00</p>
+        <form action="mailto:hello@northgatedental.co.uk" method="post" enctype="text/plain" style="margin-block-start: var(--space-m)">
+          <div class="form-row">
+            <div class="field">
+              <label for="bk-name">Name</label>
+              <input id="bk-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="bk-phone">Phone</label>
+              <input id="bk-phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bk-what">What do you need?</label>
+            <select id="bk-what" name="treatment">
+              <option>A check-up and a clean</option>
+              <option>Emergency — pain or a broken tooth</option>
+              <option>Invisalign consultation</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bk-when">When suits you?</label>
+            <select id="bk-when" name="when">
+              <option>Thursday, 9:40am</option>
+              <option>Friday morning</option>
+              <option>Saturday morning</option>
+              <option>Any weekday after 5pm</option>
+            </select>
+          </div>
+          <button class="btn" type="submit" data-magnetic="6">Request the appointment
+            <svg class="icon icon--directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="tiny" style="color: rgba(242,251,249,0.7); margin-block-start: var(--space-xs)">We ring you back the same working day. No card details, no deposit.</p>
+        </form>
       </div>
-    </div>
-  </section>
+    </section>
 
 </main>
 
