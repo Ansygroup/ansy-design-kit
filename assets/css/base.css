@@ -222,13 +222,8 @@ html[lang="ar"] .brand .mark { width: 2rem; height: 2rem; flex: none; margin-inl
   align-items: center;
   gap: var(--space-m);
   padding-inline-end: var(--space-m);
-  animation: marquee var(--marquee-duration) linear infinite;
   white-space: nowrap;
 }
-.marquee:hover .marquee__track { animation-play-state: paused; }
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-html[dir="rtl"] .marquee__track { animation-name: marquee-rtl; }
-@keyframes marquee-rtl { from { transform: translateX(0); } to { transform: translateX(100%); } }
 
 /* ---------- grain ---------- */
 .grain::after {
@@ -310,19 +305,26 @@ html[dir="rtl"] .marquee__track { animation-name: marquee-rtl; }
 }
 
 
-/* ---------- scroll-linked movement (native, zero JS) ---------- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-scroll] {
-      animation: scroll-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 38%;
-    }
-    @keyframes scroll-rise {
-      from { transform: translate3d(0, 3.5%, 0) scale(1.05); }
-      to { transform: translate3d(0, 0, 0) scale(1); }
-    }
-  }
+/* ---------- scroll-linked movement (transition driven by motion.js) ---------- */
+.motion [data-scroll] {
+  transform: translate3d(0, 3.5%, 0) scale(1.05);
+  transition: transform 900ms var(--ease-out);
+}
+.motion [data-scroll].is-in { transform: none; }
+
+/* ---------- touch targets: 44px hit area, no visual change ---------- */
+.site-header .brand,
+.site-header .nav a,
+.site-footer a { position: relative; }
+.site-header .brand::after,
+.site-header .nav a::after,
+.site-footer a::after {
+  content: "";
+  position: absolute;
+  inset-inline: -0.4rem;
+  inset-block-start: 50%;
+  block-size: 44px;
+  transform: translateY(-50%);
 }
 
 /* ---------- pointer-reactive media ---------- */
@@ -380,18 +382,6 @@ html[dir="rtl"] .progress { transform-origin: 100% 50%; }
 }
 [data-spotlight]:hover::before { opacity: 1; }
 
-@supports (animation-timeline: view()) {
-  [data-wipe] {
-    animation: wipe-in linear both;
-    animation-timeline: view();
-    animation-range: entry 4% cover 30%;
-  }
-  @keyframes wipe-in {
-    from { clip-path: inset(0 0 100% 0); }
-    to { clip-path: inset(0 0 0 0); }
-  }
-}
-
 @media (hover: none) {
   [data-tilt] { transform: none; }
   [data-spotlight]::before { display: none; }
@@ -400,7 +390,6 @@ html[dir="rtl"] .progress { transform-origin: 100% 50%; }
 @media (prefers-reduced-motion: reduce) {
   [data-tilt] { transform: none !important; }
   [data-spotlight]::before { opacity: 0 !important; }
-  [data-wipe] { animation: none !important; clip-path: none !important; }
 }
 
 /* ---- kinetic type ---------------------------------------------------------
@@ -420,19 +409,13 @@ html[dir="rtl"] .progress { transform-origin: 100% 50%; }
 }
 [data-words].is-in .wi, [data-words] .is-in .wi { transform: translate3d(0, 0, 0); }
 
-@supports (animation-timeline: view()) {
-  [data-unclip] {
-    animation: unclip linear both;
-    animation-timeline: view();
-    animation-range: entry 10% cover 34%;
-  }
-  @keyframes unclip {
-    from { clip-path: inset(0 0 100% 0); transform: translate3d(0, 0.35em, 0); }
-    to { clip-path: inset(0 0 -0.2em 0); transform: translate3d(0, 0, 0); }
-  }
+.motion [data-unclip] {
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 0.35em, 0);
+  transition: clip-path 900ms var(--ease-out), transform 900ms var(--ease-out);
 }
-
+.motion [data-unclip].is-in { clip-path: inset(0 0 -0.2em 0); transform: none; }
 @media (prefers-reduced-motion: reduce) {
   [data-words] .wi { transform: none !important; transition: none !important; }
-  [data-unclip] { animation: none !important; clip-path: none !important; transform: none !important; }
+  [data-unclip] { clip-path: none !important; transform: none !important; transition: none !important; }
 }
